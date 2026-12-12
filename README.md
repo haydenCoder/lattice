@@ -4,17 +4,19 @@ A local static-browser research prototype for finite complex impedance, passive 
 
 ## Current status
 
-Research prototype 0.2.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
+Research prototype 0.3.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
 
 ## Supported ideal branches
 
 The exported `solveMatchingNetwork` supports only these cases for a finite passive load and positive finite `Z0` and frequency:
 
 - **`0 < R < Z0`:** series L or C plus a **reference-input (source-side) shunt L**. Viewed mathematically from the load, the transforms are series reactance then shunt admittance. The literal input-node equation is `Yin = 1 / (Zload + jXseries) + jBshunt`, so the shunt is not across the load. The original exported `solveLowPassL` retains its restrictive below-Z0 guard and numerical mapping.
-- **`R > Z0`:** a **load-side shunt C or L** plus a series L between the reference input and that shunted load. Viewed from the load, the transforms are shunt admittance then series reactance, in the opposite order from the first branch. With `G0 = 1/Z0` and the actual shunt-node conductance `g = Re(1/Zload) = R/(R^2+X^2)`, it uses positive `Bafter = sqrt(G0*g - g^2)`, `susceptanceChange = Bafter - Im(1/Zload)`, then positive series reactance to cancel the resulting negative imaginary impedance. For `X = 0`, `g = 1/R`, giving the specified resistive-load formula; using `1/R` for a reactive load would not satisfy the literal shunt-node equation.
+- **`R > Z0`:** a **load-side shunt C or L** plus a series L between the reference input and that shunted load for the primary branch. The reactance-sign alternative uses the opposite shunt and series component types. Viewed from the load, the transforms are shunt admittance then series reactance, in the opposite order from the first branch. With `G0 = 1/Z0` and the actual shunt-node conductance `g = Re(1/Zload) = R/(R^2+X^2)`, it uses positive `Bafter = sqrt(G0*g - g^2)`, `susceptanceChange = Bafter - Im(1/Zload)`, then positive series reactance to cancel the resulting negative imaginary impedance. For `X = 0`, `g = 1/R`, giving the specified resistive-load formula; using `1/R` for a reactive load would not satisfy the literal shunt-node equation.
 - **`R = Z0`, `X != 0`:** one series reactance cancels the load reactance; no shunt component is invented. Exactly `Z = Z0` remains `alreadyMatched` with an empty path.
 
 Zero or negative load resistance remains unsupported for synthesis. Signed step data is exposed in `viewFromLoad`, including `series` or `shunt`, start/end states, `reactanceChange`, `susceptanceChange`, and the relevant admittances. Common results include `intermediateImpedance`; backward-compatible `afterSeries` is emitted only for the below-Z0 branch.
+
+For the supported `R > Z0` case with both feasible signs, `solveMatchingNetworks` exposes independently reconstructed candidates where both signs are supported, including supported `R < Z0` alternatives as well as the described high-resistance branches. The application selector retains the original primary result while allowing an alternate solution to be inspected one at a time. A blanket low-pass/high-pass label would not be sufficient: inspect the explicit component type and load-side/source-side placement.
 
 Other existing functions convert impedance/reflection and admittance/impedance, calculate return loss and VSWR, and parse bounded ASCII one-port Touchstone S11 input (Hz/kHz/MHz/GHz, RI/MA/DB). Imported points populate the load/frequency/reference controls. Results and signed ordered steps can be exported as JSON.
 
@@ -27,9 +29,10 @@ At **100 MHz with Z0 = 50 Ω**:
 | Load | Series component | Shunt component | Ordered path from load | Final computed input |
 |---|---|---|---|---|
 | **20 − j40 Ω** | **24.677137 nH L** | **64.974733 nH L at the reference input** | series → shunt | 50 Ω within floating-point tolerance |
-| **100 + j0 Ω** | **79.577472 nH L** | **15.915494 pF C across the load** | shunt → series | **50 + j0 Ω** |
+| **100 + j0 Ω, primary** | **79.577472 nH L** | **15.915494 pF C across the load** | shunt → series | **50 + j0 Ω** |
+| **100 + j0 Ω, alternate** | **31.8310 pF C** | **159.1549 nH L across the load** | shunt → series | **50 + j0 Ω** |
 
-For the high-resistance case, the independent node calculation is `Yshunted = 1/Zload + jBshunt`, then `Zin = 1/Yshunted + jXseries`; its intermediate impedance is approximately `50 − j50 Ω`. These are ideal nominal values, not tested component choices or physical antenna results.
+For the high-resistance primary case, the independent node calculation is `Yshunted = 1/Zload + jBshunt`, then `Zin = 1/Yshunted + jXseries`; its intermediate impedance is approximately `50 − j50 Ω`. These are ideal nominal values, not tested component choices or physical antenna results.
 
 ## Run and verify
 
@@ -42,7 +45,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000/`, enter manual values, choose **Use worked synthetic example**, or select a local S1P file such as `samples/high-resistance-example.s1p`.
 
-`npm test` runs **15 core tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, and pre-match VSWR labelling/display precision.
+`npm test` runs **18 core tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, and pre-match VSWR labelling/display precision.
 
 `npm run probe` independently checks both worked targets, prints their actual values and ordered paths, and regenerates `samples/worked-example.s1p` and `samples/high-resistance-example.s1p`. Both files contain ASCII comments identifying the data as synthetic and not VNA captures.
 
@@ -52,7 +55,9 @@ Final local Chromium checks at `http://127.0.0.1:5182/` used native field input 
 
 - [20 − j40 Ω desktop view](docs/images/prototype-001.png) and its [390-pixel viewport](docs/images/prototype-mobile.png). The source-side shunt placement and both nominal inductors are visible.
 - [100 Ω high-resistance desktop view](docs/images/high-resistance-matching.png) and its [390-pixel viewport](docs/images/high-resistance-mobile.png).
-- [The actual 1,541-byte browser JSON download](docs/evidence/high-resistance-analysis.json): 50 − j50 Ω intermediate and 50 + j0 Ω final input.
+- [The original 1,541-byte browser JSON download](docs/evidence/high-resistance-analysis.json): primary 50 − j50 Ω intermediate and 50 + j0 Ω final input.
+- [Alternative-branch desktop](docs/images/alternate-matching-desktop.png) and [390-pixel mobile view](docs/images/alternate-matching-mobile.png).
+- [The actual alternate JSON download](docs/evidence/high-resistance-alternatives.json): chosen reactance-sign alternative, series C/shunt L, 50 + j50 Ω intermediate, and 50 + j0 Ω final input. It retains both available candidates and `requiresMeasurementValidation: true`. A live DOM check confirmed that the relocated `r2` grid label no longer overlaps `Z load`.
 
 These are real Chromium captures of the local application, not instrument captures. The SVG labels are relatively small on a phone; no full accessibility certification or physical hardware validation is implied. The displayed VSWR is expressly for the load before matching, while the matched marker denotes the computed reference point.
 
@@ -60,7 +65,7 @@ These are real Chromium captures of the local application, not instrument captur
 
 This is not a general Touchstone or universal matching application. The source limit is 2 MiB and 20,000 points; this one-port profile uses three columns per point. S2P/multiport files, active reflection magnitudes above one, negative-resistance loads, and zero-resistance synthesis remain outside the supported profile. Some pure boundary values intentionally reject non-finite inverse impedances/admittances.
 
-Values are ideal, lossless nominal component estimates at one frequency. Parasitics, component tolerances, losses, bias dependency, bandwidth, calibration, VNA uncertainty, and physical antenna networks are not modeled. The grid is normalized impedance, not an instrument display. The app does not control a VNA, transmitter, tuner, or antenna relay.
+Values are ideal, lossless nominal component estimates at one frequency. Parasitics, component tolerances, losses, bias dependency, bandwidth, calibration, VNA uncertainty, and physical antenna networks are not modeled. The grid is normalized impedance, not an instrument display. The selectable alternatives are still ideal lossless solutions and do not add modeled parasitics, losses, bandwidth or component tolerance. The app does not control a VNA, transmitter, tuner, or antenna relay.
 
 No backend, account, autosave, online service-worker installation, or hidden upload is present. Refresh resets unsaved manual state.
 

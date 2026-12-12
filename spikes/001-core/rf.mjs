@@ -213,3 +213,72 @@ export function parseS1P(text, {maxBytes = 2 * 1024 * 1024, maxPoints = 20000} =
   if (!points.length) throw new TypeError('S1P contains no complete one-port data points.');
   return {frequencyUnit:unit,format,referenceOhms,points};
 }
+
+
+function signedSeriesComponent(reactanceOhms,omega,placement) {
+ if(Math.abs(reactanceOhms)<1e-15)return null;
+ return reactanceOhms>0?{
+  placement,type:'inductor',reactanceOhms,value:reactanceOhms/omega,unit:'H'
+ }:{
+  placement,type:'capacitor',reactanceOhms,value:-1/(omega*reactanceOhms),unit:'F'
+ };
+}
+
+function signedShuntComponent(susceptanceChange,omega,placement) {
+ if(Math.abs(susceptanceChange)<1e-15)return null;
+ return susceptanceChange>0?{
+  placement,type:'capacitor',susceptanceChange,value:susceptanceChange/omega,unit:'F'
+ }:{
+  placement,type:'inductor',susceptanceChange,value:-1/(omega*susceptanceChange),unit:'H'
+ };
+}
+
+// An alternative signed root of the same bounded L-network class. It is not a
+// claim to synthesize arbitrary matching topologies or physical component choices.
+function alternateMatchingNetwork(z,frequencyHz,referenceOhms) {
+ const ratio=z.re/referenceOhms,omega=2*PI*frequencyHz;
+ const initialGamma=gammaFromImpedance(z,referenceOhms);
+ if(ratio<1){
+  const afterSeries={re:z.re,im:Math.sqrt(z.re*referenceOhms-z.re*z.re)};
+  const seriesOhms=afterSeries.im-z.im;
+  const beforeShuntY=admittanceFromImpedance(afterSeries);
+  const susceptanceChange=-beforeShuntY.im;
+  const finalY={re:beforeShuntY.re,im:beforeShuntY.im+susceptanceChange};
+  const finalImpedance=impedanceFromAdmittance(finalY);
+  const placement='shunt at the reference input (source side)';
+  const series=signedSeriesComponent(seriesOhms,omega,'series');
+  const shunt=signedShuntComponent(susceptanceChange,omega,placement);
+  return {alreadyMatched:false,topology:`alternate series-reactance plus reference-input shunt-${shunt?.type||'none'}`,
+   frequencyHz,referenceOhms,series,shunt,branch:'reactance-sign alternate',
+   normalizedSeriesReactance:seriesOhms/referenceOhms,normalizedShuntSusceptance:susceptanceChange*referenceOhms,
+   afterSeries:{...afterSeries},intermediateImpedance:{...afterSeries},finalImpedance,initialGamma,
+   matchedGamma:gammaFromImpedance(finalImpedance,referenceOhms),viewFromLoad:[
+    {kind:'series',start:{...z},end:{...afterSeries},reactanceChange:seriesOhms},
+    {kind:'shunt',start:{...afterSeries},end:{...finalImpedance},startAdmittance:beforeShuntY,endAdmittance:finalY,susceptanceChange}
+   ]};
+ }
+ const initialY=admittanceFromImpedance(z);
+ const targetIm=-Math.sqrt(initialY.re/referenceOhms-initialY.re*initialY.re);
+ const susceptanceChange=targetIm-initialY.im;
+ const afterShuntY={re:initialY.re,im:targetIm};
+ const afterShunt=impedanceFromAdmittance(afterShuntY);
+ const seriesOhms=-afterShunt.im;
+ const series=signedSeriesComponent(seriesOhms,omega,'series between the reference input and load-side shunt');
+ const shunt=signedShuntComponent(susceptanceChange,omega,'shunt across the load (load side)');
+ const finalImpedance={re:afterShunt.re,im:afterShunt.im+seriesOhms};
+ return {alreadyMatched:false,topology:`load-side shunt plus series-${series?.type||'reactance'}`,
+  frequencyHz,referenceOhms,series,shunt,branch:'reactance-sign alternate',
+  normalizedSeriesReactance:seriesOhms/referenceOhms,normalizedShuntSusceptance:susceptanceChange*referenceOhms,
+  intermediateImpedance:{...afterShunt},finalImpedance,initialGamma,
+  matchedGamma:gammaFromImpedance(finalImpedance,referenceOhms),viewFromLoad:[
+   {kind:'shunt',start:{...z},end:{...afterShunt},startAdmittance:initialY,endAdmittance:afterShuntY,susceptanceChange},
+   {kind:'series',start:{...afterShunt},end:{...finalImpedance},reactanceChange:seriesOhms}
+  ]};
+}
+
+export function solveMatchingNetworks(z,frequencyHz,referenceOhms=50) {
+ const preferred=solveMatchingNetwork(z,frequencyHz,referenceOhms);
+ const ratio=z.re/referenceOhms;
+ if(preferred.alreadyMatched||ratio===1)return [preferred];
+ return [preferred,alternateMatchingNetwork(z,frequencyHz,referenceOhms)];
+}
