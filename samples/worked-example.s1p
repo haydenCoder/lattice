@@ -1,0 +1,3 @@
+! Synthetic analytical 20 - j40 ohm worked example; no VNA capture
+# MHz S RI R 50
+100 -0.07692307692307693 -0.6153846153846153
