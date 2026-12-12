@@ -4,7 +4,7 @@ A local static-browser research prototype for finite complex impedance, passive 
 
 ## Current status
 
-Research prototype 0.3.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
+Research prototype 0.4.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
 
 ## Supported ideal branches
 
@@ -34,6 +34,14 @@ At **100 MHz with Z0 = 50 Ω**:
 
 For the high-resistance primary case, the independent node calculation is `Yshunted = 1/Zload + jBshunt`, then `Zin = 1/Yshunted + jXseries`; its intermediate impedance is approximately `50 − j50 Ω`. These are ideal nominal values, not tested component choices or physical antenna results.
 
+## 0.4.0 nominal frequency response
+
+`sampleNetworkFrequencyResponse` evaluates the selected series/shunt steps over an explicit bounded range. It scales ideal series inductor reactance as `2πfL` and capacitor reactance as `-1/(2πfC)`, with the corresponding shunt susceptances and admittance transforms. The selected complex load is fixed at every frequency; this is **not** measured S11, a frequency-dependent antenna model, or a bandwidth guarantee.
+
+The grid accepts 3–201 regular points, within positive frequencies up to 300 GHz. An off-grid design point can add one extra point. A failed ordering regression caught the tendency to append that point; results are now strictly ascending in frequency and SVG path order. Return loss is plotted with an 80 dB ceiling. The JSON retains finite values and uses `null` for a computed zero-reflection return loss; the CSV identifies that case explicitly as infinite ideal response.
+
+For the 100 Ω primary network, actual downloads yielded a 44,449-byte `lattice.prototype.4` JSON and a 5,254-byte CSV with 41 data rows plus a header. UI text identifies the selected load, matching components and fixed-load limitation beside the graph. Invalid sample counts and invalid S1P data preserve the accepted network/response. Additional tests cover low/high and alternate networks, a series-only case, exact existing matches, off-grid design inclusion and strictly increasing ordering.
+
 ## Run and verify
 
 ```sh
@@ -45,7 +53,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000/`, enter manual values, choose **Use worked synthetic example**, or select a local S1P file such as `samples/high-resistance-example.s1p`.
 
-`npm test` runs **18 core tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, and pre-match VSWR labelling/display precision.
+`npm test` runs **22 core tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, and pre-match VSWR labelling/display precision.
 
 `npm run probe` independently checks both worked targets, prints their actual values and ordered paths, and regenerates `samples/worked-example.s1p` and `samples/high-resistance-example.s1p`. Both files contain ASCII comments identifying the data as synthetic and not VNA captures.
 
@@ -59,13 +67,16 @@ Final local Chromium checks at `http://127.0.0.1:5182/` used native field input 
 - [Alternative-branch desktop](docs/images/alternate-matching-desktop.png) and [390-pixel mobile view](docs/images/alternate-matching-mobile.png).
 - [The actual alternate JSON download](docs/evidence/high-resistance-alternatives.json): chosen reactance-sign alternative, series C/shunt L, 50 + j50 Ω intermediate, and 50 + j0 Ω final input. It retains both available candidates and `requiresMeasurementValidation: true`. A live DOM check confirmed that the relocated `r2` grid label no longer overlaps `Z load`.
 
+- [Nominal-frequency-response desktop](frequency-response-desktop.png) and [390-pixel mobile view](frequency-response-mobile.png), with the selected load and components named beside the graph.
+- [Actual 0.4.0 JSON export](frequency-response-analysis.json) and [41-row nominal-response CSV](nominal-frequency-response.csv) in the adjacent evidence directory. The response is ideal and uses a fixed complex load; it is not VNA evidence.
+
 These are real Chromium captures of the local application, not instrument captures. The SVG labels are relatively small on a phone; no full accessibility certification or physical hardware validation is implied. The displayed VSWR is expressly for the load before matching, while the matched marker denotes the computed reference point.
 
 ## Bounds
 
 This is not a general Touchstone or universal matching application. The source limit is 2 MiB and 20,000 points; this one-port profile uses three columns per point. S2P/multiport files, active reflection magnitudes above one, negative-resistance loads, and zero-resistance synthesis remain outside the supported profile. Some pure boundary values intentionally reject non-finite inverse impedances/admittances.
 
-Values are ideal, lossless nominal component estimates at one frequency. Parasitics, component tolerances, losses, bias dependency, bandwidth, calibration, VNA uncertainty, and physical antenna networks are not modeled. The grid is normalized impedance, not an instrument display. The selectable alternatives are still ideal lossless solutions and do not add modeled parasitics, losses, bandwidth or component tolerance. The app does not control a VNA, transmitter, tuner, or antenna relay.
+Values are ideal, lossless nominal component estimates at one frequency. Parasitics, component tolerances, losses, bias dependency, physical bandwidth, calibration, VNA uncertainty, and physical antenna networks are not modeled. The grid is normalized impedance, not an instrument display. The selectable alternatives are still ideal lossless solutions and do not add modeled parasitics, losses, bandwidth or component tolerance. The app does not control a VNA, transmitter, tuner, or antenna relay.
 
 No backend, account, autosave, online service-worker installation, or hidden upload is present. Refresh resets unsaved manual state.
 

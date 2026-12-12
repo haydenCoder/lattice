@@ -282,3 +282,68 @@ export function solveMatchingNetworks(z,frequencyHz,referenceOhms=50) {
  if(preferred.alreadyMatched||ratio===1)return [preferred];
  return [preferred,alternateMatchingNetwork(z,frequencyHz,referenceOhms)];
 }
+
+// Evaluate the selected network, not an assumed topology or an opposite branch.
+// The complex load is deliberately frequency-independent. Only the ideal L/C
+// reactances and susceptances vary. This is a nominal model, not an S11 sweep.
+export function sampleNetworkFrequencyResponse(loadPoint,network,options={}) {
+ load(loadPoint);
+ if(!network||!Array.isArray(network.viewFromLoad)||network.viewFromLoad.length>2)throw new TypeError('A bounded synthesized L-network with its exact view from the load is required.');
+ const {startFrequencyHz,endFrequencyHz,sampleCount=41,designFrequencyHz:nominalFrequency=network.frequencyHz??null}=options;
+ const z0=reference(options.referenceOhms??network.referenceOhms??50);
+ const frequency=value=>{
+  if(!Number.isFinite(value)||value<=0||value>300e9)throw new RangeError('Response frequencies must be finite, positive and no more than 300 GHz.');
+  return value;
+ };
+ frequency(startFrequencyHz);frequency(endFrequencyHz);
+ if(startFrequencyHz>=endFrequencyHz)throw new RangeError('The response end frequency must be greater than its start frequency.');
+ if(!Number.isInteger(sampleCount)||sampleCount<3||sampleCount>201)throw new RangeError('The regular response grid must contain an integer from 3 to 201 points.');
+ if(nominalFrequency!==null){frequency(nominalFrequency);if(nominalFrequency<startFrequencyHz||nominalFrequency>endFrequencyHz)throw new RangeError('The bounded response range must include the design frequency.');}
+ const frequencies=Array.from({length:sampleCount},(_,i)=>startFrequencyHz+(endFrequencyHz-startFrequencyHz)*i/(sampleCount-1));
+ if(nominalFrequency!==null){
+  const tolerance=8*Number.EPSILON*Math.max(Math.abs(startFrequencyHz),Math.abs(endFrequencyHz));
+  const existing=frequencies.findIndex(value=>Math.abs(value-nominalFrequency)<=tolerance);
+  if(existing>=0)frequencies[existing]=nominalFrequency;else frequencies.push(nominalFrequency);
+ }
+ // An inserted design frequency can lie before the last grid endpoint.
+ frequencies.sort((a,b)=>a-b);
+ const componentValue=component=>{
+  if(!component||!['inductor','capacitor'].includes(component.type)||!Number.isFinite(component.value)||component.value<=0)throw new TypeError('The selected nominal component must have an inductor/capacitor type and a positive finite value.');
+  return component;
+ };
+ const seriesReactance=(component,hz)=>{
+  const omega=2*Math.PI*hz;
+  return component.type==='inductor'?omega*component.value:-1/(omega*component.value);
+ };
+ const shuntSusceptance=(component,hz)=>{
+  const omega=2*Math.PI*hz;
+  return component.type==='inductor'?-1/(omega*component.value):omega*component.value;
+ };
+ const at=frequencyHz=>{
+  const impedance={...loadPoint},viewFromLoad=[];
+  for(const step of network.viewFromLoad){
+   const start={...impedance};
+   if(step.kind==='series'){
+    const added=Math.abs(step.reactanceChange)<1e-15&&!network.series?0:seriesReactance(componentValue(network.series),frequencyHz);
+    if(!Number.isFinite(added))throw new RangeError('A component reactance is outside the finite analysis range.');
+    impedance.im+=added;
+   }else if(step.kind==='shunt'){
+    const admittance=admittanceFromImpedance(impedance);
+    const added=Math.abs(step.susceptanceChange)<1e-15&&!network.shunt?0:shuntSusceptance(componentValue(network.shunt),frequencyHz);
+    if(!Number.isFinite(added))throw new RangeError('A component susceptance is outside the finite analysis range.');
+    admittance.im+=added;
+    const transformed=impedanceFromAdmittance(admittance);
+    impedance.re=transformed.re;impedance.im=transformed.im;
+   }else throw new TypeError('Only the synthesized series/shunt L-network steps are supported.');
+   viewFromLoad.push({kind:step.kind,start,end:{...impedance}});
+  }
+  const reflectionCoefficient=gammaFromImpedance(impedance,z0),reflectionMagnitude=Math.hypot(reflectionCoefficient.re,reflectionCoefficient.im);
+  return {frequencyHz,inputImpedanceOhms:{...impedance},reflectionCoefficient,reflectionMagnitude,
+   returnLossDb:reflectionMagnitude===0?null:-20*Math.log10(reflectionMagnitude),viewFromLoad};
+ };
+ return {model:'nominal-ideal-network-frequency-response',loadModel:'frequency-independent-complex-load',
+  componentModel:'ideal-inductor: X=2πfL; ideal-capacitor: X=-1/(2πfC)',referenceOhms:z0,
+  startFrequencyHz,endFrequencyHz,requestedRegularSampleCount:sampleCount,designFrequencyHz:nominalFrequency,
+  topology:network.topology,points:frequencies.map(at),requiresMeasurementValidation:true,
+  limitations:'Nominal network response for a constant complex load. No frequency-dependent load model, component losses, parasitics, tolerances, calibration or measured VNA sweep.'};
+}

@@ -3,3 +3,13 @@
 .solution-setting{display:block;margin:.6rem 0}
 .solution-setting[hidden]{display:none}
 .solution-setting select{display:block;width:100%;min-height:44px;margin-top:.3rem;padding:.55rem;background:#fffdf5;border:1px solid #8e9b90;color:#1f312a}
+#response-panel{border-top:1px solid #a9ab9e;margin-top:1rem;padding-top:.4rem}
+#response-panel[hidden]{display:none}
+.response-controls{border-top:1px solid #d0d2c7;margin-top:.8rem;padding-top:.35rem}
+.response-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.response-trace{fill:none;stroke:#16747d;stroke-width:2;vector-effect:non-scaling-stroke}
+.response-grid{stroke:#d0d2c7;stroke-width:.8}
+.response-design-line{stroke:#9d713f;stroke-width:1;stroke-dasharray:4 3}
+.response-design-point{fill:#bd603b;stroke:#fffdf5;stroke-width:2}
+.response-axis{fill:#617467;font:11px ui-monospace,monospace}
+#export-response-csv{margin:.65rem .4rem .65rem 0}
