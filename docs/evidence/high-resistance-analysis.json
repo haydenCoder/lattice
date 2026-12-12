@@ -1,0 +1,76 @@
+{
+  "schema": "lattice.prototype.1",
+  "source": "high-resistance-example.s1p / 1 local S1P point",
+  "model": "bounded ideal lossless L-network",
+  "requiresMeasurementValidation": true,
+  "alreadyMatched": false,
+  "topology": "load-side shunt plus series-inductor",
+  "frequencyHz": 100000000,
+  "referenceOhms": 50,
+  "series": {
+    "placement": "series between the reference input and load-side shunt",
+    "type": "inductor",
+    "reactanceOhms": 50,
+    "value": 7.957747154594767e-8,
+    "unit": "H"
+  },
+  "shunt": {
+    "placement": "shunt across the load (load side)",
+    "type": "capacitor",
+    "susceptanceChange": 0.01,
+    "value": 1.5915494309189536e-11,
+    "unit": "F"
+  },
+  "normalizedSeriesReactance": 1,
+  "normalizedShuntSusceptance": 0.5,
+  "intermediateImpedance": {
+    "re": 50,
+    "im": -50
+  },
+  "finalImpedance": {
+    "re": 50,
+    "im": 0
+  },
+  "initialGamma": {
+    "re": 0.3333333333333333,
+    "im": 0
+  },
+  "matchedGamma": {
+    "re": 0,
+    "im": 0
+  },
+  "viewFromLoad": [
+    {
+      "kind": "shunt",
+      "start": {
+        "re": 100,
+        "im": 0
+      },
+      "end": {
+        "re": 50,
+        "im": -50
+      },
+      "startAdmittance": {
+        "re": 0.01,
+        "im": 0
+      },
+      "endAdmittance": {
+        "re": 0.01,
+        "im": 0.01
+      },
+      "susceptanceChange": 0.01
+    },
+    {
+      "kind": "series",
+      "start": {
+        "re": 50,
+        "im": -50
+      },
+      "end": {
+        "re": 50,
+        "im": 0
+      },
+      "reactanceChange": 50
+    }
+  ]
+}

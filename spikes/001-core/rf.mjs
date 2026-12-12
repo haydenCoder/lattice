@@ -52,15 +52,20 @@ export function returnLossDb(gamma) {
   return -20 * Math.log10(magnitude);
 }
 
-// For R < Z0, choose the smaller branch of a series reactance, followed by a shunt inductor.
-// This is one bounded ideal L-network topology, not universal matching or component accuracy.
+// For R < Z0, choose the smaller series-reactance branch. Load-view math is
+// series then shunt, but Yin = 1/(Zload + jXseries) + jBshunt places that
+// shunt at the reference input, not across the load. This is bounded, not universal matching.
 export function solveLowPassL(z, frequencyHz, referenceOhms = 50) {
   load(z); reference(referenceOhms);
   if (!Number.isFinite(frequencyHz) || frequencyHz <= 0) throw new RangeError('Frequency must be positive.');
   if (z.re === 0) throw new RangeError('A zero-resistance load requires a different topology; a finite match is not claimed.');
   const initialGamma = gammaFromImpedance(z, referenceOhms);
   if (Math.hypot(initialGamma.re, initialGamma.im) < 1e-15) {
-    return {alreadyMatched:true, series:null, shunt:null, initialGamma, matchedGamma:initialGamma, finalImpedance:{...z}};
+    const finalImpedance = {...z};
+    return {alreadyMatched:true, topology:'already matched', frequencyHz, referenceOhms,
+      series:null, shunt:null, normalizedSeriesReactance:0, normalizedShuntSusceptance:0,
+      initialGamma, matchedGamma:initialGamma, intermediateImpedance:{...finalImpedance},
+      finalImpedance, viewFromLoad:[]};
   }
   const r = z.re / referenceOhms;
   const x = z.im / referenceOhms;
@@ -77,17 +82,80 @@ export function solveLowPassL(z, frequencyHz, referenceOhms = 50) {
     placement:'series', type:'capacitor', reactanceOhms:seriesOhms, value:-1/(omega * seriesOhms), unit:'F'
   };
   const shunt = {
-    placement:'shunt across the load', type:'inductor',
+    placement:'shunt at the reference input (source side)', type:'inductor',
     susceptance:shuntBNormalized / referenceOhms,
+    susceptanceChange:-shuntBNormalized / referenceOhms,
     value:referenceOhms / (omega * shuntBNormalized), unit:'H'
   };
   const afterSeries = {re:z.re, im:z.im + seriesOhms};
   const beforeShuntY = inverse(afterSeries);
-  const finalImpedance = inverse({re:beforeShuntY.re, im:beforeShuntY.im - shuntBNormalized / referenceOhms});
-  return {alreadyMatched:false, topology:'series-reactance plus shunt-inductor', frequencyHz, referenceOhms,
+  const finalY = {re:beforeShuntY.re, im:beforeShuntY.im + shunt.susceptanceChange};
+  const finalImpedance = inverse(finalY);
+  return {alreadyMatched:false, topology:'series-reactance plus reference-input shunt-inductor', frequencyHz, referenceOhms,
     series, shunt, normalizedSeriesReactance:seriesXNormalized,
-    normalizedShuntSusceptance: -shuntBNormalized,
-    afterSeries, finalImpedance, initialGamma, matchedGamma:gammaFromImpedance(finalImpedance, referenceOhms)};
+    normalizedShuntSusceptance:shunt.susceptanceChange * referenceOhms,
+    afterSeries, intermediateImpedance:{...afterSeries}, finalImpedance, initialGamma,
+    matchedGamma:gammaFromImpedance(finalImpedance, referenceOhms),
+    viewFromLoad:[
+      {kind:'series',start:{...z},end:{...afterSeries},reactanceChange:seriesOhms},
+      {kind:'shunt',start:{...afterSeries},end:{...finalImpedance},startAdmittance:beforeShuntY,endAdmittance:finalY,susceptanceChange:shunt.susceptanceChange}
+    ]};
+}
+
+// Supported bounded branches: R < Z0 delegates to the network above; R > Z0
+// transforms the load-side shunt node before adding series reactance toward the reference.
+export function solveMatchingNetwork(z, frequencyHz, referenceOhms = 50) {
+  load(z); reference(referenceOhms);
+  if (!Number.isFinite(frequencyHz) || frequencyHz <= 0) throw new RangeError('Frequency must be positive.');
+  const r = z.re / referenceOhms;
+  if (r < 1 || (r === 1 && z.im === 0)) return solveLowPassL(z, frequencyHz, referenceOhms);
+  const omega = 2 * PI * frequencyHz;
+  const initialGamma = gammaFromImpedance(z, referenceOhms);
+  if (r === 1) {
+    const seriesOhms = -z.im;
+    const series = seriesOhms > 0 ? {
+      placement:'series', type:'inductor', reactanceOhms:seriesOhms, value:seriesOhms / omega, unit:'H'
+    } : {
+      placement:'series', type:'capacitor', reactanceOhms:seriesOhms, value:-1 / (omega * seriesOhms), unit:'F'
+    };
+    const finalImpedance = {re:z.re, im:z.im + seriesOhms};
+    return {alreadyMatched:false, topology:'series-reactance cancellation', frequencyHz, referenceOhms,
+      series, shunt:null, normalizedSeriesReactance:seriesOhms / referenceOhms, normalizedShuntSusceptance:0,
+      intermediateImpedance:{...finalImpedance}, finalImpedance, initialGamma,
+      matchedGamma:gammaFromImpedance(finalImpedance, referenceOhms),
+      viewFromLoad:[{kind:'series',start:{...z},end:{...finalImpedance},reactanceChange:seriesOhms}]};
+  }
+  const initialY = admittanceFromImpedance(z);
+  // A shunt preserves the actual load-node conductance. For X=0 this is 1/R;
+  // for X!=0 it is R/(R^2+X^2), required by Zin = 1/(Yload+jBshunt) + jXseries.
+  const loadConductance = initialY.re;
+  const referenceConductance = 1 / referenceOhms;
+  const afterB = Math.sqrt(referenceConductance * loadConductance - loadConductance * loadConductance);
+  const susceptanceChange = afterB - initialY.im;
+  const afterShuntY = {re:initialY.re, im:initialY.im + susceptanceChange};
+  const afterShunt = impedanceFromAdmittance(afterShuntY);
+  const seriesOhms = -afterShunt.im;
+  const series = {
+    placement:'series between the reference input and load-side shunt', type:'inductor',
+    reactanceOhms:seriesOhms, value:seriesOhms / omega, unit:'H'
+  };
+  const shunt = Math.abs(susceptanceChange) < 1e-15 ? null : susceptanceChange > 0 ? {
+    placement:'shunt across the load (load side)', type:'capacitor',
+    susceptanceChange, value:susceptanceChange / omega, unit:'F'
+  } : {
+    placement:'shunt across the load (load side)', type:'inductor',
+    susceptanceChange, value:-1 / (omega * susceptanceChange), unit:'H'
+  };
+  const finalImpedance = {re:afterShunt.re, im:afterShunt.im + seriesOhms};
+  return {alreadyMatched:false, topology:'load-side shunt plus series-inductor', frequencyHz, referenceOhms,
+    series, shunt, normalizedSeriesReactance:seriesOhms / referenceOhms,
+    normalizedShuntSusceptance:susceptanceChange * referenceOhms,
+    intermediateImpedance:{...afterShunt}, finalImpedance, initialGamma,
+    matchedGamma:gammaFromImpedance(finalImpedance, referenceOhms),
+    viewFromLoad:[
+      {kind:'shunt',start:{...z},end:{...afterShunt},startAdmittance:initialY,endAdmittance:afterShuntY,susceptanceChange},
+      {kind:'series',start:{...afterShunt},end:{...finalImpedance},reactanceChange:seriesOhms}
+    ]};
 }
 
 export function parseS1P(text, {maxBytes = 2 * 1024 * 1024, maxPoints = 20000} = {}) {

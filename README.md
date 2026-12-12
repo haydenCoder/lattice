@@ -1,23 +1,35 @@
 # Lattice
 
-A local static-browser tool for complex impedance, reflection, one-port Touchstone data, a computed Smith chart, and one explicitly bounded ideal matching-network topology.
+A local static-browser research prototype for finite complex impedance, passive one-port S11 data, a computed reflection-plane grid, and explicitly bounded ideal lossless L-matching.
 
 ## Current status
 
-Research prototype 0.1.0. Calculations and rendered trajectories have been checked with a documented worked load and deterministic S1P fixtures. The example is analytic data, not a VNA capture. This is not a completed ten-hour-claim, calibrated antenna-matching service, or approved reward claim.
+Research prototype 0.2.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
 
-## What works
+## Supported ideal branches
 
-- Converts between finite complex impedance and reflection coefficient for a chosen positive reference impedance.
-- Calculates reflection-based return loss and VSWR, with explicit short/open boundaries.
-- Reads bounded ASCII one-port S11 files: Hz/kHz/MHz/GHz units, RI/MA/DB formats, and positive reference resistance.
-- Maps an imported S11 point to impedance, resistance, reactance, frequency, and reference fields.
-- Synthesizes an ideal lossless network consisting of series L or C followed by shunt L for positive finite load resistance below Z0.
-- Draws a normalized impedance/reflection grid and two calculated network-step trajectories. Series samples vary reactance; shunt samples vary admittance and are converted back to impedance before plotting.
-- Marks the intermediate point and the computed reference point, and exports the actual result as JSON.
-- Keeps the last valid calculation visible after rejected input instead of silently replacing it with invalid data.
+The exported `solveMatchingNetwork` supports only these cases for a finite passive load and positive finite `Z0` and frequency:
 
-For the analytic load **20 − j40 Ω at 100 MHz with Z0 = 50 Ω**, the selected ideal branch produces approximately **24.677 nH series inductance** and **64.975 nH shunt inductance**. The final computed impedance agrees with 50 Ω within ordinary floating-point tolerance. No physical antenna or VNA was measured.
+- **`0 < R < Z0`:** series L or C plus a **reference-input (source-side) shunt L**. Viewed mathematically from the load, the transforms are series reactance then shunt admittance. The literal input-node equation is `Yin = 1 / (Zload + jXseries) + jBshunt`, so the shunt is not across the load. The original exported `solveLowPassL` retains its restrictive below-Z0 guard and numerical mapping.
+- **`R > Z0`:** a **load-side shunt C or L** plus a series L between the reference input and that shunted load. Viewed from the load, the transforms are shunt admittance then series reactance, in the opposite order from the first branch. With `G0 = 1/Z0` and the actual shunt-node conductance `g = Re(1/Zload) = R/(R^2+X^2)`, it uses positive `Bafter = sqrt(G0*g - g^2)`, `susceptanceChange = Bafter - Im(1/Zload)`, then positive series reactance to cancel the resulting negative imaginary impedance. For `X = 0`, `g = 1/R`, giving the specified resistive-load formula; using `1/R` for a reactive load would not satisfy the literal shunt-node equation.
+- **`R = Z0`, `X != 0`:** one series reactance cancels the load reactance; no shunt component is invented. Exactly `Z = Z0` remains `alreadyMatched` with an empty path.
+
+Zero or negative load resistance remains unsupported for synthesis. Signed step data is exposed in `viewFromLoad`, including `series` or `shunt`, start/end states, `reactanceChange`, `susceptanceChange`, and the relevant admittances. Common results include `intermediateImpedance`; backward-compatible `afterSeries` is emitted only for the below-Z0 branch.
+
+Other existing functions convert impedance/reflection and admittance/impedance, calculate return loss and VSWR, and parse bounded ASCII one-port Touchstone S11 input (Hz/kHz/MHz/GHz, RI/MA/DB). Imported points populate the load/frequency/reference controls. Results and signed ordered steps can be exported as JSON.
+
+The drawing follows each ordered step rather than interpolating in the reflection plane: series samples vary reactance, shunt samples vary admittance and transform back to impedance. Each transformation uses at most 64 interpolation segments.
+
+## Worked analytic results
+
+At **100 MHz with Z0 = 50 Ω**:
+
+| Load | Series component | Shunt component | Ordered path from load | Final computed input |
+|---|---|---|---|---|
+| **20 − j40 Ω** | **24.677137 nH L** | **64.974733 nH L at the reference input** | series → shunt | 50 Ω within floating-point tolerance |
+| **100 + j0 Ω** | **79.577472 nH L** | **15.915494 pF C across the load** | shunt → series | **50 + j0 Ω** |
+
+For the high-resistance case, the independent node calculation is `Yshunted = 1/Zload + jBshunt`, then `Zin = 1/Yshunted + jXseries`; its intermediate impedance is approximately `50 − j50 Ω`. These are ideal nominal values, not tested component choices or physical antenna results.
 
 ## Run and verify
 
@@ -28,22 +40,32 @@ npm run probe
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/` and choose **Use worked synthetic example**, enter manual values, or select a local S1P file.
+Open `http://localhost:8000/`, enter manual values, choose **Use worked synthetic example**, or select a local S1P file such as `samples/high-resistance-example.s1p`.
 
-`npm test` currently runs eight core tests. They cover finite complex transformations, component values, an unsupported topology, passive/parameter errors, and preservation of conductance through ideal shunt matching. `npm run probe` regenerates the synthetic S1P and prints the actual synthesis result.
+`npm test` runs **15 core tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, and pre-match VSWR labelling/display precision.
 
-Real Chromium checks also covered transformed plot endpoints, an actual JSON download, invalid S1P recovery, and desktop/mobile layouts. The final shunt trajectory ends at the SVG reflection-plane centre `(320, 240)` after normal coordinate rounding. Captures are in `docs/images/`; those browser checks are separate from the eight core tests.
+`npm run probe` independently checks both worked targets, prints their actual values and ordered paths, and regenerates `samples/worked-example.s1p` and `samples/high-resistance-example.s1p`. Both files contain ASCII comments identifying the data as synthetic and not VNA captures.
+
+Final local Chromium checks at `http://127.0.0.1:5182/` used native field input for both worked loads. They verified the displayed component values/placements, `series → shunt` versus `shunt → series` paths, 64 segments per transformation, and final SVG coordinates `(320, 240)` with zero displayed deviation (within the required 0.02 SVG-pixel tolerance). A separate native file-input check loaded the 108-byte analytic high-R S1P and reproduced the high-branch values. The resulting **1,541-byte JSON download** was read back and checked for schema, component values, ordered steps, final impedance, provenance, and `requiresMeasurementValidation: true`. The worked-example refresh captured no errors or unhandled rejections through its `error` and `unhandledrejection` listeners. These checks use synthetic inputs and do not access RF hardware.
+
+## Evidence captures
+
+- [20 − j40 Ω desktop view](docs/images/prototype-001.png) and its [390-pixel viewport](docs/images/prototype-mobile.png). The source-side shunt placement and both nominal inductors are visible.
+- [100 Ω high-resistance desktop view](docs/images/high-resistance-matching.png) and its [390-pixel viewport](docs/images/high-resistance-mobile.png).
+- [The actual 1,541-byte browser JSON download](docs/evidence/high-resistance-analysis.json): 50 − j50 Ω intermediate and 50 + j0 Ω final input.
+
+These are real Chromium captures of the local application, not instrument captures. The SVG labels are relatively small on a phone; no full accessibility certification or physical hardware validation is implied. The displayed VSWR is expressly for the load before matching, while the matched marker denotes the computed reference point.
 
 ## Bounds
 
-This is one bounded profile, not a general Touchstone or universal antenna-matching application. The source limit is 2 MiB and 20,000 points; one-port data uses three columns per point. S2P/multiport files, active reflection magnitudes above one, negative-resistance loads, zero-resistance synthesis, and load resistance at or above Z0 are outside the supported solver profile. Some pure boundary values intentionally reject non-finite inverse impedances/admittances.
+This is not a general Touchstone or universal matching application. The source limit is 2 MiB and 20,000 points; this one-port profile uses three columns per point. S2P/multiport files, active reflection magnitudes above one, negative-resistance loads, and zero-resistance synthesis remain outside the supported profile. Some pure boundary values intentionally reject non-finite inverse impedances/admittances.
 
-Values are ideal, lossless nominal component estimates at one frequency. Parasitics, component tolerances, losses, bias dependency, bandwidth, calibration, VNA uncertainty, and physical antenna networks are not modeled. The tiled reference grid uses normalized impedance; it is not a claimed measurement display from a particular instrument. The app does not control a VNA, transmitter, tuner, or antenna relay.
+Values are ideal, lossless nominal component estimates at one frequency. Parasitics, component tolerances, losses, bias dependency, bandwidth, calibration, VNA uncertainty, and physical antenna networks are not modeled. The grid is normalized impedance, not an instrument display. The app does not control a VNA, transmitter, tuner, or antenna relay.
 
 No backend, account, autosave, online service-worker installation, or hidden upload is present. Refresh resets unsaved manual state.
 
 ## Reference and provenance
 
 - [Touchstone File Format Specification Rev 1.1, IBIS Open Forum](https://ibis.org/connector/touchstone_spec11.pdf) informed option-line units, S-parameter formats, degrees, and the positive/default reference resistance.
-- The ideal branch and nominal component values are independently exercised in the source tests; they are not adopted as evidence of measured antenna performance.
-- Development and review were tool-assisted. Code, unit checks, browser evidence, and source provenance remain visible rather than being represented as a purported manual hardware exercise.
+- Ideal transformations and nominal values are independently exercised in the source tests and probe; they are not evidence of measured antenna performance.
+- Development and review were tool-assisted. Source, unit checks, browser checks, and synthetic-data provenance remain visible rather than being represented as manual hardware validation.
