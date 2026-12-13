@@ -80,3 +80,27 @@ test('a failed recalculation retains the displayed alternate and its branch sele
   options:['Primary computed branch','Reactance-sign alternate'],
  });
 });
+
+test('changing or restoring a branch retires stale download provenance',()=>{
+ const elements=loadPage();
+ elements.calculate.click();
+ elements['export-response-s1p'].click();
+ assert.match(elements['s1p-export-provenance'].textContent,/solution 1 \(primary\)/);
+ assert.equal(elements['s1p-export-provenance'].hidden,false);
+ elements.solution.value='1';
+ elements.solution.dispatchEvent({type:'change',target:elements.solution});
+ assert.match(elements.topology.textContent,/alternate/);
+ assert.equal(elements['s1p-export-provenance'].hidden,true);
+ assert.equal(elements['s1p-export-provenance'].textContent,'');
+ elements['export-response-s1p'].click();
+ assert.match(elements['s1p-export-provenance'].textContent,/solution 2 \(reactance-sign alternate\)/);
+ input(elements,'resistance',50);
+ input(elements,'reactance',0);
+ input(elements,'response-count',2);
+ elements.calculate.click();
+ assert.equal(elements.solution.value,'1');
+ assert.match(elements.topology.textContent,/alternate/);
+ assert.match(elements.error.textContent,/integer from 3 to 201 points/);
+ assert.equal(elements['s1p-export-provenance'].hidden,true);
+ assert.equal(elements['s1p-export-provenance'].textContent,'');
+});

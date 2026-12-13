@@ -78,6 +78,7 @@ function showSolutionChoices(candidates){
 function present(){
  if(!current)return;
  const result=current.result,z=current.z,z0=current.z0,gamma=gammaFromImpedance(z,z0);
+ $('s1p-export-provenance').hidden=true;$('s1p-export-provenance').textContent='';
  $('summary').replaceChildren();
  $('topology').textContent=result.alreadyMatched?'Already matched':result.topology;
  for(const [k,v] of [['Load impedance',`${z.re.toPrecision(7)} ${z.im<0?'−':'+'} j${Math.abs(z.im).toPrecision(7)} Ω`],['Reflection coefficient',`${gamma.re.toFixed(6)} ${gamma.im<0?'−':'+'} j${Math.abs(gamma.im).toFixed(6)}`],['Return loss',`${returnLossDb(gamma).toFixed(4)} dB`],['Load VSWR before matching',vswr(gamma).toFixed(4)],['Series component',componentText(result.series)],['Shunt component',componentText(result.shunt)]])textRow(k,v);

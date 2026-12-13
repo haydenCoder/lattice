@@ -1,0 +1,61 @@
+{
+  "schema": "lattice.branch-provenance-verification.1",
+  "url": "http://127.0.0.1:5199/?provenance-corrected=0.5",
+  "primaryExportState": {
+    "selector": "0",
+    "topology": "series-reactance plus reference-input shunt-inductor",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 24.6771 nH; shunt at the reference input (source side) inductor: 64.9747 nH. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 315.57 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "provenanceHidden": false,
+    "provenance": "S1P export: solution 1 (primary); calculated lossless selected-network input-plane S11 for a constant complex load. This nominal network design is not physical VNA evidence, an achieved antenna match, or a measured S1P.",
+    "error": ""
+  },
+  "retiredProvenanceAfterAlternateSelection": {
+    "selector": "1",
+    "topology": "alternate series-reactance plus reference-input shunt-capacitor",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 102.6468 nH; shunt at the reference input (source side) capacitor: 38.9848 pF. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 313.43 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "provenanceHidden": true,
+    "provenance": "",
+    "error": ""
+  },
+  "freshAlternateExportState": {
+    "selector": "1",
+    "topology": "alternate series-reactance plus reference-input shunt-capacitor",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 102.6468 nH; shunt at the reference input (source side) capacitor: 38.9848 pF. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 313.43 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "provenanceHidden": false,
+    "provenance": "S1P export: solution 2 (reactance-sign alternate); calculated lossless selected-network input-plane S11 for a constant complex load. This nominal network design is not physical VNA evidence, an achieved antenna match, or a measured S1P.",
+    "error": ""
+  },
+  "failurePreservesResponseAndClearsObsoleteProvenance": {
+    "selector": "1",
+    "topology": "alternate series-reactance plus reference-input shunt-capacitor",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 102.6468 nH; shunt at the reference input (source side) capacitor: 38.9848 pF. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 313.43 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "provenanceHidden": true,
+    "provenance": "",
+    "error": "The regular response grid must contain an integer from 3 to 201 points."
+  },
+  "recoveredAlternateExportState": {
+    "selector": "1",
+    "topology": "alternate series-reactance plus reference-input shunt-capacitor",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 102.6468 nH; shunt at the reference input (source side) capacitor: 38.9848 pF. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 313.43 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "provenanceHidden": false,
+    "provenance": "S1P export: solution 2 (reactance-sign alternate); calculated lossless selected-network input-plane S11 for a constant complex load. This nominal network design is not physical VNA evidence, an achieved antenna match, or a measured S1P.",
+    "error": "The regular response grid must contain an integer from 3 to 201 points."
+  },
+  "mobile": {
+    "width": 390,
+    "client": 390,
+    "scroll": 390,
+    "selector": "1",
+    "provenance": "S1P export: solution 2 (reactance-sign alternate); calculated lossless selected-network input-plane S11 for a constant complex load. This nominal network design is not physical VNA evidence, an achieved antenna match, or a measured S1P.",
+    "topology": "alternate series-reactance plus reference-input shunt-capacitor"
+  },
+  "primaryFileMatchesCommittedArtifact": true,
+  "alternateFilesMatchCommittedArtifact": true,
+  "screenshot": {
+    "path": "docs/images/branch-provenance-current.png",
+    "bytes": 94700,
+    "sha256": "72006d635c76b3758456b0d1af37c1acf0504112a428aacbb22b909dc68cf4c6"
+  },
+  "idealNominalDataNotMeasuredVnaOrAntennaMatch": true,
+  "scope": "Browser-proven stale download-note retirement on accepted branch/calculation changes. Numerical branch, selected-network S1P data, labels and accepted-response rollback remain consistent."
+}
