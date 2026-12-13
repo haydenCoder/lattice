@@ -1,0 +1,156 @@
+{
+  "schema": "lattice.branch-error-retention-verification.1",
+  "url": "http://127.0.0.1:5199/?rollback-final=0.5",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/145.0.7632.6",
+    "revision": "@47e20adcc15fc15f01825aa17e570c8f5492ac0f",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.0.0 Safari/537.36",
+    "jsVersion": "14.5.201.2"
+  },
+  "acceptedAlternate": {
+    "topology": "alternate series-reactance plus reference-input shunt-capacitor",
+    "summary": "Load impedance\n20.00000 \u2212 j40.00000 \u03a9\nReflection coefficient\n-0.076923 \u2212 j0.615385\nReturn loss\n4.1497 dB\nLoad VSWR before matching\n4.2656\nSeries component\nseries inductor: 102.6468 nH\nShunt component\nshunt at the reference input (source side) capacitor: 38.9848 pF",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 102.6468 nH; shunt at the reference input (source side) capacitor: 38.9848 pF. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 313.43 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "hidden": false,
+    "value": "1",
+    "options": [
+      {
+        "value": "0",
+        "label": "Primary computed branch"
+      },
+      {
+        "value": "1",
+        "label": "Reactance-sign alternate"
+      }
+    ],
+    "errorHidden": true,
+    "error": ""
+  },
+  "retainedAlternateAfterInvalidRecalculation": {
+    "topology": "alternate series-reactance plus reference-input shunt-capacitor",
+    "summary": "Load impedance\n20.00000 \u2212 j40.00000 \u03a9\nReflection coefficient\n-0.076923 \u2212 j0.615385\nReturn loss\n4.1497 dB\nLoad VSWR before matching\n4.2656\nSeries component\nseries inductor: 102.6468 nH\nShunt component\nshunt at the reference input (source side) capacitor: 38.9848 pF",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 102.6468 nH; shunt at the reference input (source side) capacitor: 38.9848 pF. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 313.43 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "hidden": false,
+    "value": "1",
+    "options": [
+      {
+        "value": "0",
+        "label": "Primary computed branch"
+      },
+      {
+        "value": "1",
+        "label": "Reactance-sign alternate"
+      }
+    ],
+    "errorHidden": false,
+    "error": "The regular response grid must contain an integer from 3 to 201 points."
+  },
+  "acceptedExactMatch": {
+    "topology": "Already matched",
+    "summary": "Load impedance\n50.00000 + j0.000000 \u03a9\nReflection coefficient\n0.000000 + j0.000000\nReturn loss\nInfinity dB\nLoad VSWR before matching\n1.0000\nSeries component\nNo added component at this position\nShunt component\nNo added component at this position",
+    "response": "Load and network: 50.00000 + j0.000000 \u03a9 into 50 \u03a9; No added matching components. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). Infinite ideal return loss (computed zero reflection). These are nominal numbers, not a measured sweep.",
+    "hidden": true,
+    "value": "0",
+    "options": [
+      {
+        "value": "0",
+        "label": "Primary computed branch"
+      }
+    ],
+    "errorHidden": true,
+    "error": "The regular response grid must contain an integer from 3 to 201 points."
+  },
+  "retainedExactAfterInvalidRecalculation": {
+    "topology": "Already matched",
+    "summary": "Load impedance\n50.00000 + j0.000000 \u03a9\nReflection coefficient\n0.000000 + j0.000000\nReturn loss\nInfinity dB\nLoad VSWR before matching\n1.0000\nSeries component\nNo added component at this position\nShunt component\nNo added component at this position",
+    "response": "Load and network: 50.00000 + j0.000000 \u03a9 into 50 \u03a9; No added matching components. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). Infinite ideal return loss (computed zero reflection). These are nominal numbers, not a measured sweep.",
+    "hidden": true,
+    "value": "0",
+    "options": [
+      {
+        "value": "0",
+        "label": "Primary computed branch"
+      }
+    ],
+    "errorHidden": false,
+    "error": "The regular response grid must contain an integer from 3 to 201 points."
+  },
+  "validRecovery": {
+    "topology": "series-reactance plus reference-input shunt-inductor",
+    "summary": "Load impedance\n20.00000 \u2212 j40.00000 \u03a9\nReflection coefficient\n-0.076923 \u2212 j0.615385\nReturn loss\n4.1497 dB\nLoad VSWR before matching\n4.2656\nSeries component\nseries inductor: 24.6771 nH\nShunt component\nshunt at the reference input (source side) inductor: 64.9747 nH",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 24.6771 nH; shunt at the reference input (source side) inductor: 64.9747 nH. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 315.57 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "hidden": false,
+    "value": "0",
+    "options": [
+      {
+        "value": "0",
+        "label": "Primary computed branch"
+      },
+      {
+        "value": "1",
+        "label": "Reactance-sign alternate"
+      }
+    ],
+    "errorHidden": true,
+    "error": "The regular response grid must contain an integer from 3 to 201 points."
+  },
+  "failedBranchChangeRestoresSelector": {
+    "topology": "alternate series-reactance plus reference-input shunt-capacitor",
+    "summary": "Load impedance\n20.00000 \u2212 j40.00000 \u03a9\nReflection coefficient\n-0.076923 \u2212 j0.615385\nReturn loss\n4.1497 dB\nLoad VSWR before matching\n4.2656\nSeries component\nseries inductor: 102.6468 nH\nShunt component\nshunt at the reference input (source side) capacitor: 38.9848 pF",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 102.6468 nH; shunt at the reference input (source side) capacitor: 38.9848 pF. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 313.43 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "hidden": false,
+    "value": "1",
+    "options": [
+      {
+        "value": "0",
+        "label": "Primary computed branch"
+      },
+      {
+        "value": "1",
+        "label": "Reactance-sign alternate"
+      }
+    ],
+    "errorHidden": false,
+    "error": "The selected solution was not changed: The regular response grid must contain an integer from 3 to 201 points."
+  },
+  "successfulRecovery": {
+    "topology": "series-reactance plus reference-input shunt-inductor",
+    "summary": "Load impedance\n20.00000 \u2212 j40.00000 \u03a9\nReflection coefficient\n-0.076923 \u2212 j0.615385\nReturn loss\n4.1497 dB\nLoad VSWR before matching\n4.2656\nSeries component\nseries inductor: 24.6771 nH\nShunt component\nshunt at the reference input (source side) inductor: 64.9747 nH",
+    "response": "Load and network: 20.00000 \u2212 j40.00000 \u03a9 into 50 \u03a9; series inductor: 24.6771 nH; shunt at the reference input (source side) inductor: 64.9747 nH. 80.000\u2013120.000 MHz. 41 computed points (41 regular; design frequency included). 315.57 dB ideal return loss at design frequency. These are nominal numbers, not a measured sweep.",
+    "hidden": false,
+    "value": "0",
+    "options": [
+      {
+        "value": "0",
+        "label": "Primary computed branch"
+      },
+      {
+        "value": "1",
+        "label": "Reactance-sign alternate"
+      }
+    ],
+    "errorHidden": true,
+    "error": "The selected solution was not changed: The regular response grid must contain an integer from 3 to 201 points."
+  },
+  "mobile": {
+    "width": 390,
+    "client": 390,
+    "scroll": 390,
+    "branchCount": 2,
+    "selectedBranch": "0"
+  },
+  "dataIsIdealNominalNotMeasuredVna": true,
+  "acceptedAlternateDownload": {
+    "path": "docs/evidence/alternate-calculated-response.s1p",
+    "matchesRetainedAlternate": true
+  },
+  "retainedAlternateDownload": {
+    "arrived": true,
+    "path": "docs/evidence/branch-retention-alternate-after.s1p",
+    "byteIdenticalToAcceptedAlternate": true,
+    "sha256": "24553528f0fb47f6c6d5acfcac2ceafedea225f51eae69bbb3f83e3c67603f0d"
+  },
+  "networkScope": "Loopback-only browser verification with ideal nominal networks; no physical VNA, RF measurement or achieved antenna match.",
+  "validRecoveryScreenshot": "docs/images/branch-selection-recovery.png"
+}

@@ -346,4 +346,31 @@ export function sampleNetworkFrequencyResponse(loadPoint,network,options={}) {
   startFrequencyHz,endFrequencyHz,requestedRegularSampleCount:sampleCount,designFrequencyHz:nominalFrequency,
   topology:network.topology,points:frequencies.map(at),requiresMeasurementValidation:true,
   limitations:'Nominal network response for a constant complex load. No frequency-dependent load model, component losses, parasitics, tolerances, calibration or measured VNA sweep.'};
-}
+  }
+
+  // Serialize calculated S11 samples, not measured RF or instrument evidence.
+  export function serializeS1PResponse(response,{networkLabel='Ideal selected network'}={}) {
+  if(!response||response.model!=='nominal-ideal-network-frequency-response'||!Array.isArray(response.points)||response.points.length<1||response.points.length>20000)throw new TypeError('A nonempty bounded calculated network frequency response is required.');
+  if(typeof networkLabel!=='string'||!networkLabel.trim()||networkLabel.length>160||Array.from(networkLabel).some(ch=>{const code=ch.codePointAt(0);return code<32||code>126;}))throw new TypeError('Network label must be nonempty printable ASCII without line breaks, up to 160 characters.');
+  const z0=reference(response.referenceOhms??50);
+  const number=value=>{
+   if(!Number.isFinite(value))throw new RangeError('Touchstone data must be finite.');
+   return value===0?'0':Number(value.toPrecision(17)).toString();
+  };
+  const rows=[
+   '! CALCULATED IDEAL LOSSLESS SELECTED-NETWORK INPUT-PLANE S11 - NOT MEASURED RF DATA.',
+   '! FIXED ORIGINAL COMPLEX LOAD NETWORK DESIGN; L/C REACTANCES VARY WITH FREQUENCY.',
+   '! NOT VNA EVIDENCE, AN ACHIEVED ANTENNA MATCH, OR A MEASURED S1P.',
+   '! CONSTANT COMPLEX LOAD; REQUIRES MEASUREMENT VALIDATION.',
+   '! requiresMeasurementValidation: true; calculated nominal input-plane response, not VNA evidence.',
+   `! NETWORK: ${networkLabel}`,
+   `# HZ S RI R ${number(z0)}`
+  ];
+  for(const data of response.points){
+   if(!Number.isFinite(data.frequencyHz)||data.frequencyHz<=0||data.frequencyHz>300e9)throw new RangeError('S1P frequencies must be finite, positive and no more than 300 GHz.');
+   point(data.reflectionCoefficient,'Exported reflection coefficient');
+    if(Math.hypot(data.reflectionCoefficient.re,data.reflectionCoefficient.im)>1)throw new RangeError('Exported reflection magnitude exceeds the bounded passive S11 range.');
+    rows.push(`${number(data.frequencyHz)} ${number(data.reflectionCoefficient.re)} ${number(data.reflectionCoefficient.im)}`);
+  }
+  return rows.join('\n')+'\n';
+  }

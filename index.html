@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lattice — ideal matching bench</title><link rel="stylesheet" href="./style.css"></head><body>
-<header><div><span class="eyebrow">ONE-PORT / LOSSLESS IDEAL / PROTOTYPE 0.4</span><h1>Lattice</h1><p>Explore impedance, reflection, and selectable bounded ideal L-network solutions.</p></div><p class="tagline">S11 files stay on this machine.</p></header>
-<main class="layout"><section class="chart-panel"><h2>Reflection plane</h2><svg id="smith" role="img" aria-label="Computed Smith chart with impedance grid and matching trajectory" viewBox="0 0 640 480"></svg><p class="note">The normalized impedance grid is computed, not copied from an instrument. Series and shunt curves use the same ideal transforms as the synthesis.</p><section id="response-panel" hidden><h2>Nominal frequency response</h2><p id="response-metrics" class="small"></p><svg id="response-plot" role="img" aria-label="Nominal return loss for the selected ideal network against frequency" viewBox="0 0 740 260"></svg><button id="export-response-csv" disabled>Download nominal response CSV</button><p class="note">This varies only the ideal L and C reactances; the selected complex load stays fixed at every frequency. It is not a measured VNA sweep, a frequency-dependent antenna model, or a guarantee of obtainable bandwidth. Return loss above 80 dB is clipped on this display, with full numeric JSON/CSV data available separately.</p></section></section>
+<header><div><span class="eyebrow">ONE-PORT / LOSSLESS IDEAL / PROTOTYPE 0.5</span><h1>Lattice</h1><p>Explore impedance, reflection, and selectable bounded ideal L-network solutions.</p></div><p class="tagline">S11 files stay on this machine.</p></header>
+<main class="layout"><section class="chart-panel"><h2>Reflection plane</h2><svg id="smith" role="img" aria-label="Computed Smith chart with impedance grid and matching trajectory" viewBox="0 0 640 480"></svg><p class="note">The normalized impedance grid is computed, not copied from an instrument. Series and shunt curves use the same ideal transforms as the synthesis.</p><section id="response-panel" hidden><h2>Nominal frequency response</h2><p id="response-metrics" class="small"></p><svg id="response-plot" role="img" aria-label="Nominal return loss for the selected ideal network against frequency" viewBox="0 0 740 260"></svg><div class="response-export-actions"><button id="export-response-csv" disabled>Download nominal response CSV</button><button id="export-response-s1p" disabled>Download calculated network S1P</button></div><p id="s1p-export-provenance" class="note" role="status" hidden></p><p class="note">This varies only the ideal L and C reactances; the selected complex load stays fixed at every frequency. It is not a measured VNA sweep, a frequency-dependent antenna model, or a guarantee of obtainable bandwidth. Return loss above 80 dB is clipped on this display, with full numeric JSON/CSV data available separately. The S1P export contains calculated lossless selected-network input-plane S11 for the fixed original complex load and nominal network design; it is not physical VNA evidence, an achieved antenna match, or a measured S1P.</p></section></section>
 <section class="control-panel"><h2>Load and reference</h2><div class="fields">
 <label>Resistance R (Ω)<input id="resistance" aria-label="Load resistance in ohms" type="number" step="any" value="20"></label>
 <label>Reactance X (Ω)<input id="reactance" aria-label="Load reactance in ohms" type="number" step="any" value="-40"></label>
@@ -10,7 +10,7 @@
 </div><div class="file-controls"><label>S1P file<input id="s1p" type="file" aria-label="One-port S parameter file" accept=".s1p,text/plain"></label><button id="example">Use worked synthetic example</button></div><div id="point-label" class="small">Manual load / worked what-if, not an instrument capture</div><select id="point" aria-label="S1P frequency point" hidden></select><label id="solution-setting" class="solution-setting" hidden>Matching solution<select id="solution" aria-label="Choose matching solution"></select></label><div class="response-controls"><h3>Nominal response range</h3><div class="response-inputs"><label>Start (MHz)<input id="response-start" aria-label="Nominal response start frequency in megahertz" type="number" step="any" value="80"></label><label>End (MHz)<input id="response-end" aria-label="Nominal response end frequency in megahertz" type="number" step="any" value="120"></label><label>Regular samples<input id="response-count" aria-label="Regular response sample count" type="number" value="41" min="3" max="201" step="1"></label></div><p class="small">3–201 regular points; the design frequency is inserted if it is off-grid. Range must include the design frequency and stay within 300 GHz.</p></div><button id="calculate">Calculate matching network</button><div id="error" class="error" role="alert" hidden></div><div id="results" hidden><h2 id="topology">Matching topology</h2><dl id="summary"></dl><p id="ideal-note" class="note"></p><button id="download">Download analysis JSON</button></div></section></main>
 <footer>Bounded to positive finite passive loads: supported cases below and above Z0 can produce a primary and reactance-sign alternative; R = Z0 with reactance uses series cancellation only, and an exact match needs no network. Load-side and reference-input shunts are identified explicitly. Solutions are shown one at a time. This is not universal matching. Parasitics, losses, tolerances, component biasing, calibration and instrument uncertainty are not modeled.</footer>
 <script type="module">
-import {gammaFromImpedance,impedanceFromGamma,admittanceFromImpedance,impedanceFromAdmittance,vswr,returnLossDb,solveMatchingNetworks,sampleNetworkFrequencyResponse,parseS1P} from './spikes/001-core/rf.mjs';
+import {gammaFromImpedance,impedanceFromGamma,admittanceFromImpedance,impedanceFromAdmittance,vswr,returnLossDb,solveMatchingNetworks,sampleNetworkFrequencyResponse,serializeS1PResponse,parseS1P} from './spikes/001-core/rf.mjs';
 const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';const cx=320,cy=240,radius=205;
 let current=null,version=0,s1pRows=null;
 function el(name,attrs={},content){const e=document.createElementNS(NS,name);for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);if(content!==undefined)e.textContent=content;return e;}
@@ -61,11 +61,14 @@ function drawFrequencyResponse(response){
  const componentContext=[current.result.series,current.result.shunt].filter(Boolean).map(componentText).join('; ')||'No added matching components';
  const loadContext=`${current.z.re.toPrecision(7)} ${current.z.im<0?'−':'+'} j${Math.abs(current.z.im).toPrecision(7)} Ω into ${response.referenceOhms} Ω; ${componentContext}`;
  $('response-metrics').textContent=`Load and network: ${loadContext}. ${(response.startFrequencyHz/1e6).toFixed(3)}–${(response.endFrequencyHz/1e6).toFixed(3)} MHz. ${count} ${at}. These are nominal numbers, not a measured sweep.`;
- $('response-panel').hidden=false;$('export-response-csv').disabled=false;
+ $('response-panel').hidden=false;$('export-response-csv').disabled=false;$('export-response-s1p').disabled=false;
 }
 function textRow(name,value){const region=document.createElement('div');region.className='measurement';const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=name;b.textContent=value;region.append(a,b);$('summary').appendChild(region);}
+function solutionChoice(candidates){
+ return Math.max(0,Math.min(Number($('solution').value)||0,candidates.length-1));
+}
 function showSolutionChoices(candidates){
- const chosen=Math.max(0,Math.min(Number($('solution').value)||0,candidates.length-1));
+ const chosen=solutionChoice(candidates);
  $('solution').replaceChildren();
  for(const [index,candidate] of candidates.entries()){
   const option=document.createElement('option');option.value=String(index);option.textContent=index===0?'Primary computed branch':'Reactance-sign alternate';$('solution').appendChild(option);
@@ -86,8 +89,9 @@ function calculate(){
  try{
   if([resistance,reactance,frequency,reference].some(e=>!e.value.trim()))throw new Error('All four input fields are required.');
   const z={re:Number(resistance.value),im:Number(reactance.value)},z0=Number(reference.value),hz=Number(frequency.value)*1e6;
-  const candidates=solveMatchingNetworks(z,hz,z0),choice=showSolutionChoices(candidates);
+  const candidates=solveMatchingNetworks(z,hz,z0),choice=solutionChoice(candidates);
   const response=sampleSelectedNetwork(z,candidates[choice],z0,hz);
+  showSolutionChoices(candidates);
   current={result:candidates[choice],candidates,solutionIndex:choice,z,z0,hz,name:$('point-label').textContent,response};present();
  }catch(error){current=previous;if(previous)present();$('error').hidden=false;$('error').textContent=error.message;$('download').disabled=!current;}
 }
@@ -107,6 +111,19 @@ $('calculate').addEventListener('click',calculate);$('solution').addEventListene
 $('point').addEventListener('change',selectPoint);
 $('example').addEventListener('click',async()=>{const stamp=++version;const response=await fetch('./samples/worked-example.s1p');if(!response.ok){$('error').hidden=false;$('error').textContent=`Worked file could not be loaded (HTTP ${response.status}).`;return;}await loadText(response.text(),'Synthetic 20 − j40 Ω worked example / not a measurement',stamp);if(stamp===version)$('s1p').value='';});
 $('s1p').addEventListener('change',event=>{const file=event.target.files[0];if(!file)return;const stamp=++version;if(file.size>2*1024*1024){$('error').hidden=false;$('error').textContent='S1P input exceeds 2 MiB.';return;}loadText(file.text(),file.name,stamp);});
+$('export-response-s1p').addEventListener('click',()=>{
+ if(!current?.response)return;
+ try{
+  const branch=current.result.branch||'primary',networkLabel=`Solution ${current.solutionIndex+1} (${branch}): ${current.result.topology}`;
+  const text=serializeS1PResponse(current.response,{networkLabel});
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='lattice-nominal-response.s1p';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('s1p-export-provenance').textContent=`S1P export: solution ${current.solutionIndex+1} (${branch}); calculated lossless selected-network input-plane S11 for a constant complex load. This nominal network design is not physical VNA evidence, an achieved antenna match, or a measured S1P.`;
+  $('s1p-export-provenance').hidden=false;$('error').hidden=true;
+ }catch(error){
+  $('s1p-export-provenance').hidden=true;$('error').hidden=false;$('error').textContent=`S1P export was not created: ${error.message}`;
+ }
+});
 $('export-response-csv').addEventListener('click',()=>{if(!current?.response)return;const lines=['frequency_mhz,input_resistance_ohm,input_reactance_ohm,gamma_real,gamma_imag,reflection_magnitude,return_loss_db_or_infinite_ideal,exact_computed_match'];for(const point of current.response.points)lines.push([point.frequencyHz/1e6,point.inputImpedanceOhms.re,point.inputImpedanceOhms.im,point.reflectionCoefficient.re,point.reflectionCoefficient.im,point.reflectionMagnitude,point.returnLossDb===null?'infinite ideal':point.returnLossDb,point.reflectionMagnitude===0].join(','));const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='lattice-nominal-response.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-$('download').addEventListener('click',()=>{if(!current)return;const report={schema:'lattice.prototype.4',response:current.response,source:current.name,model:'bounded ideal lossless L-network',requiresMeasurementValidation:true,chosenSolutionIndex:current.solutionIndex,availableSolutions:current.candidates,...current.result};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='lattice-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('download').addEventListener('click',()=>{if(!current)return;const report={schema:'lattice.prototype.5',response:current.response,source:current.name,model:'bounded ideal lossless L-network',requiresMeasurementValidation:true,chosenSolutionIndex:current.solutionIndex,availableSolutions:current.candidates,...current.result};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='lattice-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 </script></body></html>

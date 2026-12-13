@@ -4,7 +4,7 @@ A local static-browser research prototype for finite complex impedance, passive 
 
 ## Current status
 
-Research prototype 0.4.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
+Research prototype 0.5.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
 
 ## Supported ideal branches
 
@@ -42,6 +42,16 @@ The grid accepts 3–201 regular points, within positive frequencies up to 300 G
 
 For the 100 Ω primary network, actual downloads yielded a 44,449-byte `lattice.prototype.4` JSON and a 5,254-byte CSV with 41 data rows plus a header. UI text identifies the selected load, matching components and fixed-load limitation beside the graph. Invalid sample counts and invalid S1P data preserve the accepted network/response. Additional tests cover low/high and alternate networks, a series-only case, exact existing matches, off-grid design inclusion and strictly increasing ordering.
 
+## 0.5.0 calculated network S1P export
+
+The new **Download calculated network S1P** control serializes the currently selected network response, rather than reusing the default branch or exporting original load S11. It follows the Reactance-sign alternate control and uses the actual input impedance and reflection coefficient of the selected ideal network at every sampled frequency. The fixed complex load remains fixed while ideal L/C reactances vary.
+
+Files are bounded ASCII Touchstone one-port text with `# HZ S RI R 50` for the worked reference and explicit comments identifying **calculated selected-network input-plane S11**, **NOT MEASURED** data, **not VNA evidence**, the constant complex load, and `requiresMeasurementValidation: true`. Comments are printable ASCII without line breaks, with bounded labels. Invalid references, non-finite samples, empty responses and reflection magnitudes strictly above one are rejected rather than emitted. Actual browser checks reproduced a failed two-point recalculation after both alternate and exact-match acceptance: branch labels, selector values and retained response stayed consistent. The retained alternate S1P downloads matched byte-for-byte. A failed branch change restores the accepted branch, while a valid retry recreates the actual branches. Evidence is recorded in `docs/evidence/branch-error-retention-verification.json` and `docs/images/branch-selection-recovery.png`. UI failure handling never substitutes a phantom alternate or claims measured antenna performance.
+
+The regenerated native files are `docs/evidence/primary-calculated-response.s1p` (2,592 bytes), `alternate-calculated-response.s1p` (2,566 bytes) and `exact-match-calculated-response.s1p` (1,007 bytes), each with 41 points. A separate Node check parses the actual bytes through the existing `parseS1P`, compares every frequency/gamma to a freshly computed primary, alternate or exact network response, and checks reconstructed network-input impedance. Maximum gamma error was zero; maximum impedance error was approximately 1.4211e−14, 2.1316e−14 and 0 ohms respectively. Exact-match output contains finite zero RI reflection points rather than `Infinity` or `NaN` tokens.
+
+The full command now runs **33 tests**, covering branch response/serialization, a strict magnitude edge, finite exact matches, header/label bounds and UI wiring. Actual 0.5 UI checks exercised primary/alternate exports, exact-match export, invalid-load retention, and 390 px layout with controls measuring 333.625 px inside the viewport. `docs/evidence/s1p-export-verification.json` records the native parse and layout results; captures are `docs/images/s1p-export-desktop.png` and `s1p-export-mobile.png`. These remain analytical nominal network data—not measured antenna performance, an achieved match, or a hardware file captured by this application.
+
 ## Run and verify
 
 ```sh
@@ -53,7 +63,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000/`, enter manual values, choose **Use worked synthetic example**, or select a local S1P file such as `samples/high-resistance-example.s1p`.
 
-`npm test` runs **22 core tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, and pre-match VSWR labelling/display precision.
+`npm test` runs **32 tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, and pre-match VSWR labelling/display precision.
 
 `npm run probe` independently checks both worked targets, prints their actual values and ordered paths, and regenerates `samples/worked-example.s1p` and `samples/high-resistance-example.s1p`. Both files contain ASCII comments identifying the data as synthetic and not VNA captures.
 

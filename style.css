@@ -12,4 +12,7 @@
 .response-design-line{stroke:#9d713f;stroke-width:1;stroke-dasharray:4 3}
 .response-design-point{fill:#bd603b;stroke:#fffdf5;stroke-width:2}
 .response-axis{fill:#617467;font:11px ui-monospace,monospace}
-#export-response-csv{margin:.65rem .4rem .65rem 0}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:disabled:hover{background:#254e45}
+.response-export-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0}
+.response-export-actions button{margin:0}

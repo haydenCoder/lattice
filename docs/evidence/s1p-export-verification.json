@@ -1,0 +1,109 @@
+{
+  "scope": "Native current 0.5 browser downloads; ideal selected-network input-plane calculated S11, not measured RF",
+  "primary": {
+    "mode": "primary",
+    "bytes": 2592,
+    "points": 41,
+    "referenceOhms": 50,
+    "maximumFrequencyError": 0,
+    "maximumGammaError": 0,
+    "maximumImpedanceError": 1.4210854715202004e-14,
+    "validationCommentVerified": true,
+    "notMeasuredVerified": true,
+    "header": [
+      "! CALCULATED IDEAL LOSSLESS SELECTED-NETWORK INPUT-PLANE S11 - NOT MEASURED RF DATA.",
+      "! FIXED ORIGINAL COMPLEX LOAD NETWORK DESIGN; L/C REACTANCES VARY WITH FREQUENCY.",
+      "! NOT VNA EVIDENCE, AN ACHIEVED ANTENNA MATCH, OR A MEASURED S1P.",
+      "! CONSTANT COMPLEX LOAD; REQUIRES MEASUREMENT VALIDATION.",
+      "! requiresMeasurementValidation: true; calculated nominal input-plane response, not VNA evidence.",
+      "! NETWORK: Solution 1 (primary): series-reactance plus reference-input shunt-inductor",
+      "# HZ S RI R 50"
+    ],
+    "publicEvidence": "primary-calculated-response.s1p"
+  },
+  "alternate": {
+    "mode": "alternate",
+    "bytes": 2566,
+    "points": 41,
+    "referenceOhms": 50,
+    "maximumFrequencyError": 0,
+    "maximumGammaError": 0,
+    "maximumImpedanceError": 2.1316282072803006e-14,
+    "validationCommentVerified": true,
+    "notMeasuredVerified": true,
+    "header": [
+      "! CALCULATED IDEAL LOSSLESS SELECTED-NETWORK INPUT-PLANE S11 - NOT MEASURED RF DATA.",
+      "! FIXED ORIGINAL COMPLEX LOAD NETWORK DESIGN; L/C REACTANCES VARY WITH FREQUENCY.",
+      "! NOT VNA EVIDENCE, AN ACHIEVED ANTENNA MATCH, OR A MEASURED S1P.",
+      "! CONSTANT COMPLEX LOAD; REQUIRES MEASUREMENT VALIDATION.",
+      "! requiresMeasurementValidation: true; calculated nominal input-plane response, not VNA evidence.",
+      "! NETWORK: Solution 2 (reactance-sign alternate): alternate series-reactance plus reference-input shunt-capacitor",
+      "# HZ S RI R 50"
+    ],
+    "publicEvidence": "alternate-calculated-response.s1p"
+  },
+  "exact": {
+    "mode": "exact",
+    "bytes": 1007,
+    "points": 41,
+    "referenceOhms": 50,
+    "maximumFrequencyError": 0,
+    "maximumGammaError": 0,
+    "maximumImpedanceError": 0,
+    "validationCommentVerified": true,
+    "notMeasuredVerified": true,
+    "header": [
+      "! CALCULATED IDEAL LOSSLESS SELECTED-NETWORK INPUT-PLANE S11 - NOT MEASURED RF DATA.",
+      "! FIXED ORIGINAL COMPLEX LOAD NETWORK DESIGN; L/C REACTANCES VARY WITH FREQUENCY.",
+      "! NOT VNA EVIDENCE, AN ACHIEVED ANTENNA MATCH, OR A MEASURED S1P.",
+      "! CONSTANT COMPLEX LOAD; REQUIRES MEASUREMENT VALIDATION.",
+      "! requiresMeasurementValidation: true; calculated nominal input-plane response, not VNA evidence.",
+      "! NETWORK: Solution 1 (primary): already matched",
+      "# HZ S RI R 50"
+    ],
+    "publicEvidence": "exact-match-calculated-response.s1p"
+  },
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "controls": [
+      {
+        "id": "export-response-csv",
+        "left": 28.1875,
+        "right": 361.8125,
+        "width": 333.625
+      },
+      {
+        "id": "export-response-s1p",
+        "left": 28.1875,
+        "right": 361.8125,
+        "width": 333.625
+      },
+      {
+        "id": "example",
+        "left": 28.1875,
+        "right": 361.8125,
+        "width": 333.625
+      },
+      {
+        "id": "calculate",
+        "left": 28.1875,
+        "right": 361.8125,
+        "width": 333.625
+      }
+    ],
+    "responseVisible": true
+  },
+  "invalidRetention": {
+    "message": "A zero-resistance load requires a different topology; a finite match is not claimed.",
+    "visible": true,
+    "plotSame": true,
+    "s1pEnabled": true,
+    "responseVisible": true
+  },
+  "visibleProvenance": "S1P export: solution 1 (primary); calculated lossless selected-network input-plane S11 for a constant complex load. This nominal network design is not physical VNA evidence, an achieved antenna match, or a measured S1P.",
+  "screenshots": [
+    "s1p-export-desktop.png",
+    "s1p-export-mobile.png"
+  ]
+}
