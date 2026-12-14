@@ -1,0 +1,17 @@
+.perturb-page .perturb-title{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;max-width:16ch}
+.perturb-page .perturb-layout{grid-template-columns:minmax(0,1.7fr) minmax(290px,.8fr)}
+.perturb-scroll{overflow-x:auto;max-width:100%}
+#perturbation-grid{border-collapse:collapse;width:100%;min-width:390px}
+#perturbation-grid th{padding:.4rem;font:11px ui-monospace,monospace;color:#53645b;text-align:center;border-bottom:1px solid #a3a698}
+#perturbation-grid th:first-child{text-align:left}
+#perturbation-grid td{padding:3px;text-align:center}
+#perturbation-grid button{display:block;width:100%;min-height:44px;padding:.25rem .2rem;font:11px ui-monospace,monospace;color:#172d2a;border:2px solid #bdc1b1;background-image:none}
+#perturbation-grid button[aria-pressed=true]{background:#254e45;color:#fffdf5;border-color:#bd603b}
+#perturbation-grid button:hover{background:#d9e4de;color:#172d2a}
+#perturbation-grid button[aria-pressed=true]:hover{background:#347163;color:#fffdf5}
+#selected-point{font:12px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
+.selected-readout{display:block;margin:1rem 0;padding:.7rem 0;border-top:1px solid #a3a698;border-bottom:1px solid #a3a698}
+.grid-basis{overflow-wrap:anywhere}
+#perturbation-grid button:focus-visible{outline:3px solid #bd603b;outline-offset:2px}
+@media(max-width:850px){.perturb-page .perturb-layout{grid-template-columns:minmax(0,1fr)}.perturb-page header{gap:1rem}}
+@media(max-width:540px){.perturb-title{font-size:2rem}#perturbation-grid{min-width:365px}#perturbation-grid th{padding:.3rem;font-size:10px}#perturbation-grid button{font-size:10px}.perturb-scroll{padding-bottom:7px}}

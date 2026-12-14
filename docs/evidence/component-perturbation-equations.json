@@ -1,0 +1,148 @@
+{
+  "modelBoundary": "Deterministic ideal nominal component value variation only. Fixed original complex load. Not manufacturing tolerance or measured RF.",
+  "literalEquationChecks": 6,
+  "maxErrorImpedanceOhms": 1.0658141036401503e-14,
+  "maxErrorGamma": 9.739201700399853e-17,
+  "comparisons": [
+    {
+      "name": "primary series L and source shunt L",
+      "seriesComponent": "inductor",
+      "shuntComponent": "inductor",
+      "branch": "primary",
+      "seriesFactor": 0.9,
+      "shuntFactor": 0.95,
+      "frequencyHz": 100000000,
+      "equationMagnitude": {
+        "inputImpedanceOhms": {
+          "re": 53.504193189236005,
+          "im": 4.706285657498765
+        },
+        "reflectionCoefficient": {
+          "re": 0.03584892753697396,
+          "im": 0.04383948344680861
+        }
+      },
+      "actualMagnitude": 0.0566307859245677,
+      "errorImpedanceOhms": 0,
+      "errorGamma": 0
+    },
+    {
+      "name": "alternate coupled series L and source shunt C",
+      "seriesComponent": "inductor",
+      "shuntComponent": "capacitor",
+      "branch": "reactance-sign alternate",
+      "seriesFactor": 1.1,
+      "shuntFactor": 0.9,
+      "frequencyHz": 100000000,
+      "equationMagnitude": {
+        "inputImpedanceOhms": {
+          "re": 67.70285529244093,
+          "im": 3.4411045714186606
+        },
+        "reflectionCoefficient": {
+          "re": 0.1511284823051343,
+          "im": 0.024817203056198875
+        }
+      },
+      "actualMagnitude": 0.1531525766397219,
+      "errorImpedanceOhms": 0,
+      "errorGamma": 0
+    },
+    {
+      "name": "high-resistance source-facing series L and load shunt C",
+      "seriesComponent": "inductor",
+      "shuntComponent": "capacitor",
+      "branch": "primary",
+      "seriesFactor": 1.1,
+      "shuntFactor": 0.9,
+      "frequencyHz": 100000000,
+      "equationMagnitude": {
+        "inputImpedanceOhms": {
+          "re": 55.248618784530386,
+          "im": 5.276243093922652
+        },
+        "reflectionCoefficient": {
+          "re": 0.05225059389808584,
+          "im": 0.047511846867576285
+        }
+      },
+      "actualMagnitude": 0.07062223555984837,
+      "errorImpedanceOhms": 7.105427357601002e-15,
+      "errorGamma": 6.283435673255384e-17
+    },
+    {
+      "name": "capacitive reference-Z load cancellation with series L",
+      "seriesComponent": "inductor",
+      "shuntComponent": null,
+      "branch": "primary",
+      "seriesFactor": 1.1,
+      "shuntFactor": 1,
+      "frequencyHz": 100000000,
+      "equationMagnitude": {
+        "inputImpedanceOhms": {
+          "re": 50,
+          "im": 4.000000000000007
+        },
+        "reflectionCoefficient": {
+          "re": 0.0015974440894568746,
+          "im": 0.03993610223642179
+        }
+      },
+      "actualMagnitude": 0.03996803834887165,
+      "errorImpedanceOhms": 0,
+      "errorGamma": 0
+    },
+    {
+      "name": "inductive reference-Z load cancellation with series C",
+      "seriesComponent": "capacitor",
+      "shuntComponent": null,
+      "branch": "primary",
+      "seriesFactor": 1.1,
+      "shuntFactor": 1,
+      "frequencyHz": 100000000,
+      "equationMagnitude": {
+        "inputImpedanceOhms": {
+          "re": 50,
+          "im": 3.636363636363633
+        },
+        "reflectionCoefficient": {
+          "re": 0.001320567844172992,
+          "im": 0.03631561571475731
+        }
+      },
+      "actualMagnitude": 0.03633961810714295,
+      "errorImpedanceOhms": 0,
+      "errorGamma": 0
+    },
+    {
+      "name": "primary at exact 300 GHz frequency boundary",
+      "seriesComponent": "inductor",
+      "shuntComponent": "inductor",
+      "branch": "primary",
+      "seriesFactor": 0.9,
+      "shuntFactor": 1.1,
+      "frequencyHz": 300000000000,
+      "equationMagnitude": {
+        "inputImpedanceOhms": {
+          "re": 53.36710491668351,
+          "im": -5.422949243515042
+        },
+        "reflectionCoefficient": {
+          "re": 0.035229642606314,
+          "im": -0.05061475489722644
+        }
+      },
+      "actualMagnitude": 0.06166831545838537,
+      "errorImpedanceOhms": 1.0658141036401503e-14,
+      "errorGamma": 9.739201700399853e-17
+    }
+  ],
+  "exactMatch": {
+    "rows": 25,
+    "allReflectionFiniteZero": true,
+    "allIdealLossInfinite": true,
+    "csvRows": 25,
+    "noAddedComponents": true
+  },
+  "noSourceMutation": true
+}

@@ -1,0 +1,26 @@
+frequency_hz,series_factor,shunt_factor,input_resistance_ohm,input_reactance_ohm,gamma_real,gamma_imag,reflection_magnitude,return_loss_db_or_infinite_ideal,exact_computed_match
+100000000,0.9,0.9,50,0,0,0,0,infinite ideal,true
+100000000,0.9,0.95,50,0,0,0,0,infinite ideal,true
+100000000,0.9,1,50,0,0,0,0,infinite ideal,true
+100000000,0.9,1.05,50,0,0,0,0,infinite ideal,true
+100000000,0.9,1.1,50,0,0,0,0,infinite ideal,true
+100000000,0.95,0.9,50,0,0,0,0,infinite ideal,true
+100000000,0.95,0.95,50,0,0,0,0,infinite ideal,true
+100000000,0.95,1,50,0,0,0,0,infinite ideal,true
+100000000,0.95,1.05,50,0,0,0,0,infinite ideal,true
+100000000,0.95,1.1,50,0,0,0,0,infinite ideal,true
+100000000,1,0.9,50,0,0,0,0,infinite ideal,true
+100000000,1,0.95,50,0,0,0,0,infinite ideal,true
+100000000,1,1,50,0,0,0,0,infinite ideal,true
+100000000,1,1.05,50,0,0,0,0,infinite ideal,true
+100000000,1,1.1,50,0,0,0,0,infinite ideal,true
+100000000,1.05,0.9,50,0,0,0,0,infinite ideal,true
+100000000,1.05,0.95,50,0,0,0,0,infinite ideal,true
+100000000,1.05,1,50,0,0,0,0,infinite ideal,true
+100000000,1.05,1.05,50,0,0,0,0,infinite ideal,true
+100000000,1.05,1.1,50,0,0,0,0,infinite ideal,true
+100000000,1.1,0.9,50,0,0,0,0,infinite ideal,true
+100000000,1.1,0.95,50,0,0,0,0,infinite ideal,true
+100000000,1.1,1,50,0,0,0,0,infinite ideal,true
+100000000,1.1,1.05,50,0,0,0,0,infinite ideal,true
+100000000,1.1,1.1,50,0,0,0,0,infinite ideal,true

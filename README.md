@@ -4,7 +4,7 @@ A local static-browser research prototype for finite complex impedance, passive 
 
 ## Current status
 
-Research prototype 0.5.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
+Research prototype 0.6.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
 
 ## Supported ideal branches
 
@@ -50,7 +50,17 @@ Files are bounded ASCII Touchstone one-port text with `# HZ S RI R 50` for the w
 
 The regenerated native files are `docs/evidence/primary-calculated-response.s1p` (2,592 bytes), `alternate-calculated-response.s1p` (2,566 bytes) and `exact-match-calculated-response.s1p` (1,007 bytes), each with 41 points. A separate Node check parses the actual bytes through the existing `parseS1P`, compares every frequency/gamma to a freshly computed primary, alternate or exact network response, and checks reconstructed network-input impedance. Maximum gamma error was zero; maximum impedance error was approximately 1.4211e−14, 2.1316e−14 and 0 ohms respectively. Exact-match output contains finite zero RI reflection points rather than `Infinity` or `NaN` tokens.
 
-The full command now runs **34 tests**, covering branch response/serialization, a strict magnitude edge, finite exact matches, header/label bounds and UI wiring. Actual 0.5 UI checks exercised primary/alternate exports, exact-match export, invalid-load retention, and 390 px layout with controls measuring 333.625 px inside the viewport. `docs/evidence/s1p-export-verification.json` records the native parse and layout results; captures are `docs/images/s1p-export-desktop.png` and `s1p-export-mobile.png`. These remain analytical nominal network data—not measured antenna performance, an achieved match, or a hardware file captured by this application.
+For the 0.5 release line, the full command ran **34 tests**, covering branch response/serialization, a strict magnitude edge, finite exact matches, header/label bounds and UI wiring. Actual 0.5 UI checks exercised primary/alternate exports, exact-match export, invalid-load retention, and 390 px layout with controls measuring 333.625 px inside the viewport. `docs/evidence/s1p-export-verification.json` records the native parse and layout results; captures are `docs/images/s1p-export-desktop.png` and `s1p-export-mobile.png`. These remain analytical nominal network data—not measured antenna performance, an achieved match, or a hardware file captured by this application.
+
+## 0.6.0 deterministic component perturbation
+
+`component-perturbation.html` compares **25 deterministic scenarios** for a selected supported ideal L-network. Five series-value factors and five shunt-value factors span **0.90–1.10** of the existing nominal ideal component values. The original complex load remains fixed. Each cell is a calculated network-input-plane reflection magnitude at the design frequency, and selecting a cell displays its corresponding finite complex impedance and reflection coefficient. No random component-distribution or manufacturing-tolerance model is implied.
+
+The page exposes the primary and supported reactance-sign alternate branches, retains the accepted grid and branch after invalid calculations, and does not invent components when the entered load is already matched. Scalar factors, factor axes and output data are bounded. Native CSV contains every matrix row. Native JSON preserves the complete grid, selected point, selected branch and `requiresMeasurementValidation: true`. A null return-loss entry is accepted for CSV only with exact zero reflection; a false null label on a nonzero-reflection row is rejected by a failing-first regression.
+
+The full command now runs **44 tests**. The review found two defects during development: the false infinite-loss invariant and an inline shading value overriding the selected-cell contrast. Selected states now clear their inline heat fill so the dark selected theme applies and deselected states retain their computed shading. Measured Chromium selected-cell contrast is **9.147:1**, with **390/390 px** document fit, **44 px-high** targets and a locally scrollable matrix. The screenshot/native exports are in `docs/images/component-perturbation-mobile.png` and `docs/evidence/component-perturbations.csv`, `component-perturbations.json`, and `exact-match-component-perturbations.csv`. `component-perturbation-verification.json` records the guarded browser proof; `component-perturbation-equations.json` records six literal equation comparisons.
+
+This remains ideal, lossless, nominal component-value what-if analysis for a fixed complex load. It is **not manufacturing tolerance, Monte Carlo simulation, lossy/parasitic simulation, an antenna frequency model, a production guarantee or measured RF/VNA evidence**. Return loss and reflection belong to the computed model input plane only. The matching-bench JSON uses the **0.6** analytical report schema `lattice.prototype.6`; the feature exports have their own explicit component-perturbation schemas.
 
 ## Run and verify
 
@@ -63,7 +73,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000/`, enter manual values, choose **Use worked synthetic example**, or select a local S1P file such as `samples/high-resistance-example.s1p`.
 
-`npm test` runs **32 tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, and pre-match VSWR labelling/display precision.
+`npm test` runs **44 tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, and pre-match VSWR labelling/display precision.
 
 `npm run probe` independently checks both worked targets, prints their actual values and ordered paths, and regenerates `samples/worked-example.s1p` and `samples/high-resistance-example.s1p`. Both files contain ASCII comments identifying the data as synthetic and not VNA captures.
 

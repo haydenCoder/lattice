@@ -1,0 +1,56 @@
+{
+  "schema": "lattice.component-perturbation-evidence.1",
+  "status": "independent targeted review passed before publication",
+  "tests": 44,
+  "nativeCsvMatchesFreshCoreExactly": true,
+  "normalGridRows": 25,
+  "exactMatchGridRows": 25,
+  "falseInfiniteIdealRejected": true,
+  "selectedCellMeasuredContrastRatio": 9.147026929781317,
+  "selectedCellForeground": "rgb(255, 253, 245)",
+  "selectedCellBackground": "rgb(37, 78, 69)",
+  "selectedCellInlineBackground": "empty string; dark selected theme applies",
+  "selectedOtherCellVerifiedByBrowserAssertion": true,
+  "exactSelectedCellMeasuredContrastRatio": 9.147026929781317,
+  "phoneViewportPx": 390,
+  "completeCaptureHeightPx": 2582,
+  "captureSha256": "7308970ea02154b1691ace63fb2a841ec42e712d69bc91141eb3acf0e0b1ad37",
+  "documentWidthPx": 390,
+  "phoneCellHeightPx": 44,
+  "localTableOverflow": {
+    "clientWidthPx": 334,
+    "scrollWidthPx": 399
+  },
+  "selectedPointOverflow": {
+    "clientWidthPx": 294,
+    "scrollWidthPx": 294
+  },
+  "nativeErrorCount": 0,
+  "evidencePaths": {
+    "normalCsv": "docs/evidence/component-perturbations.csv",
+    "normalJson": "docs/evidence/component-perturbations.json",
+    "exactMatchCsv": "docs/evidence/exact-match-component-perturbations.csv",
+    "image": "docs/images/component-perturbation-mobile.png"
+  },
+  "physicalScope": "Deterministic nominal ideal component-value variations only; fixed original complex load. Not manufacturing tolerance, lossy/parasitic analysis, production guarantee or measured RF.",
+  "creditAndRewardClaims": false,
+  "publicReleased": false,
+  "independentTargetReviewPassed": true,
+  "independentReviewCurrentPointerScroll": {
+    "documentWidthPx": 390,
+    "clientWidthPx": 334,
+    "scrollWidthPx": 398,
+    "scrollLeftPx": 64,
+    "lastCellRevealed": true
+  },
+  "allSelectedCellsClearInlineFill": true,
+  "freshReviewScreenshot": {
+    "selectedSeriesFactor": 1.1,
+    "selectedShuntFactor": 1.1,
+    "currentScrollInstruction": true,
+    "noPrivateData": true
+  },
+  "keyboardNavigationVerificationClaimed": false,
+  "independentSecurityConcerns": [],
+  "independentLogicErrors": []
+}

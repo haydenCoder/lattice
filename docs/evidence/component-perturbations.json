@@ -1,0 +1,2299 @@
+{
+  "schema": "lattice.component-perturbation-export.1",
+  "grid": {
+    "model": "nominal-component-perturbation-grid",
+    "schema": "lattice.component-perturbation-grid.1",
+    "sourceLoadPoint": {
+      "re": 20,
+      "im": -40
+    },
+    "designFrequencyHz": 100000000,
+    "referenceOhms": 50,
+    "seriesFactors": [
+      0.9,
+      0.95,
+      1,
+      1.05,
+      1.1
+    ],
+    "shuntFactors": [
+      0.9,
+      0.95,
+      1,
+      1.05,
+      1.1
+    ],
+    "rows": [
+      {
+        "index": 0,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.9,
+        "shuntFactor": 0.9,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.2209423457566907e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 5.847726009252573e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 52.48583689483143,
+          "im": 8.670457786129798
+        },
+        "reflectionCoefficient": {
+          "re": 0.0311895993408355,
+          "im": 0.08196283443827165
+        },
+        "reflectionMagnitude": 0.08769662100786652,
+        "returnLossDb": 21.140342797652714,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -26.0454076850486
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -26.0454076850486
+            },
+            "end": {
+              "re": 52.48583689483143,
+              "im": 8.670457786129798
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 1,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.9,
+        "shuntFactor": 0.95,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.2209423457566907e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.17259967643327e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 53.504193189236005,
+          "im": 4.706285657498765
+        },
+        "reflectionCoefficient": {
+          "re": 0.03584892753697396,
+          "im": 0.04383948344680861
+        },
+        "reflectionMagnitude": 0.0566307859245677,
+        "returnLossDb": 24.93894822346995,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -26.0454076850486
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -26.0454076850486
+            },
+            "end": {
+              "re": 53.504193189236005,
+              "im": 4.706285657498765
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 2,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.9,
+        "shuntFactor": 1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.2209423457566907e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 53.899816456586265,
+          "im": 0.9944241108536782
+        },
+        "reflectionCoefficient": {
+          "re": 0.03762254964375727,
+          "im": 0.009210905014216423
+        },
+        "reflectionMagnitude": 0.038733667692046635,
+        "returnLossDb": 28.238227554210237,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -26.0454076850486
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -26.0454076850486
+            },
+            "end": {
+              "re": 53.899816456586265,
+              "im": 0.9944241108536782
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 3,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.9,
+        "shuntFactor": 1.05,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.2209423457566907e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.822347010794669e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 53.811880015802075,
+          "im": -2.3915039570331422
+        },
+        "reflectionCoefficient": {
+          "re": 0.0372300525217397,
+          "im": -0.022179235543719776
+        },
+        "reflectionMagnitude": 0.04333584313331516,
+        "returnLossDb": 27.26305498946328,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -26.0454076850486
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -26.0454076850486
+            },
+            "end": {
+              "re": 53.811880015802075,
+              "im": -2.3915039570331422
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 4,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.9,
+        "shuntFactor": 1.1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.2209423457566907e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 7.147220677975368e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 53.36710491668351,
+          "im": -5.422949243515042
+        },
+        "reflectionCoefficient": {
+          "re": 0.035229642606314,
+          "im": -0.05061475489722644
+        },
+        "reflectionMagnitude": 0.06166831545838529,
+        "returnLossDb": 24.19875829339049,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -26.0454076850486
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -26.0454076850486
+            },
+            "end": {
+              "re": 53.36710491668351,
+              "im": -5.422949243515042
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 5,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.95,
+        "shuntFactor": 0.9,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.344328031632062e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 5.847726009252573e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 50.78899522210376,
+          "im": 7.609286882186104
+        },
+        "reflectionCoefficient": {
+          "re": 0.013451344985161718,
+          "im": 0.0744816606485668
+        },
+        "reflectionMagnitude": 0.07568656720236491,
+        "returnLossDb": 22.419623838676813,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -25.270152556440188
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -25.270152556440188
+            },
+            "end": {
+              "re": 50.78899522210376,
+              "im": 7.609286882186104
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 6,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.95,
+        "shuntFactor": 0.95,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.344328031632062e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.17259967643327e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 51.635197168078854,
+          "im": 3.8951434647727514
+        },
+        "reflectionCoefficient": {
+          "re": 0.017531922431057265,
+          "im": 0.03765284289616587
+        },
+        "reflectionMagnitude": 0.041534381929817586,
+        "returnLossDb": 27.631844957118904,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -25.270152556440188
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -25.270152556440188
+            },
+            "end": {
+              "re": 51.635197168078854,
+              "im": 3.8951434647727514
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 7,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.95,
+        "shuntFactor": 1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.344328031632062e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 51.92528892315237,
+          "im": 0.4407755040554211
+        },
+        "reflectionCoefficient": {
+          "re": 0.018907564894871873,
+          "im": 0.004242730309398162
+        },
+        "reflectionMagnitude": 0.019377739051088416,
+        "returnLossDb": 34.253937935713175,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -25.270152556440188
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -25.270152556440188
+            },
+            "end": {
+              "re": 51.92528892315237,
+              "im": 0.4407755040554211
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 8,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.95,
+        "shuntFactor": 1.05,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.344328031632062e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.822347010794669e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 51.78854902002767,
+          "im": -2.697282446564264
+        },
+        "reflectionCoefficient": {
+          "re": 0.01826058848774781,
+          "im": -0.026014993899277496
+        },
+        "reflectionMagnitude": 0.03178409979059204,
+        "returnLossDb": 29.955801688455182,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -25.270152556440188
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -25.270152556440188
+            },
+            "end": {
+              "re": 51.78854902002767,
+              "im": -2.697282446564264
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 9,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 0.95,
+        "shuntFactor": 1.1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.344328031632062e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 7.147220677975368e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 51.339622870083865,
+          "im": -5.50090592686034
+        },
+        "reflectionCoefficient": {
+          "re": 0.016118172704219506,
+          "im": -0.053406961875514046
+        },
+        "reflectionMagnitude": 0.05578619065768569,
+        "returnLossDb": 25.069465864759017,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -25.270152556440188
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -25.270152556440188
+            },
+            "end": {
+              "re": 51.339622870083865,
+              "im": -5.50090592686034
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 10,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1,
+        "shuntFactor": 0.9,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 5.847726009252573e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 49.090909090909086,
+          "im": 6.680426571226829
+        },
+        "reflectionCoefficient": {
+          "re": -0.004608294930875649,
+          "im": 0.06772782698939643
+        },
+        "reflectionMagnitude": 0.06788442333021287,
+        "returnLossDb": 23.364597338485318,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -24.494897427831777
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -24.494897427831777
+            },
+            "end": {
+              "re": 49.090909090909086,
+              "im": 6.680426571226829
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 11,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1,
+        "shuntFactor": 0.95,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.17259967643327e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 49.79310344827585,
+          "im": 3.2096762146813984
+        },
+        "reflectionCoefficient": {
+          "re": -0.0010377032168800923,
+          "im": 0.03219668288680754
+        },
+        "reflectionMagnitude": 0.032213401200121186,
+        "returnLossDb": 29.839268369509966,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -24.494897427831777
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -24.494897427831777
+            },
+            "end": {
+              "re": 49.79310344827585,
+              "im": 3.2096762146813984
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 12,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1,
+        "shuntFactor": 1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 49.999999999999986,
+          "im": -8.673617379884032e-15
+        },
+        "reflectionCoefficient": {
+          "re": -1.4210854715202006e-16,
+          "im": -8.673617379884035e-17
+        },
+        "reflectionMagnitude": 1.664872458145685e-16,
+        "returnLossDb": 315.5723806226747,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -24.494897427831777
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -24.494897427831777
+            },
+            "end": {
+              "re": 49.999999999999986,
+              "im": -8.673617379884032e-15
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 13,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1,
+        "shuntFactor": 1.05,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.822347010794669e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 49.830508474576256,
+          "im": -2.906174271098694
+        },
+        "reflectionCoefficient": {
+          "re": -0.0008496176720477292,
+          "im": -0.029135816821550215
+        },
+        "reflectionMagnitude": 0.029148201866454546,
+        "returnLossDb": 30.70776462843432,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -24.494897427831777
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -24.494897427831777
+            },
+            "end": {
+              "re": 49.830508474576256,
+              "im": -2.906174271098694
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 14,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1,
+        "shuntFactor": 1.1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 7.147220677975368e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 49.3877551020408,
+          "im": -5.49885452461531
+        },
+        "reflectionCoefficient": {
+          "re": -0.0030895983522143703,
+          "im": -0.05549822280250264
+        },
+        "reflectionMagnitude": 0.055584155586050156,
+        "returnLossDb": 25.1009797518834,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -24.494897427831777
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -24.494897427831777
+            },
+            "end": {
+              "re": 49.3877551020408,
+              "im": -5.49885452461531
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 15,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.05,
+        "shuntFactor": 0.9,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.5910994033828058e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 5.847726009252573e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 47.40244974360494,
+          "im": 5.876942920692181
+        },
+        "reflectionCoefficient": {
+          "re": -0.022944176347808116,
+          "im": 0.061721081464332014
+        },
+        "reflectionMagnitude": 0.0658477571782519,
+        "returnLossDb": 23.629180256624736,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -23.719642299223363
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -23.719642299223363
+            },
+            "end": {
+              "re": 47.40244974360494,
+              "im": 5.876942920692181
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 16,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.05,
+        "shuntFactor": 0.95,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.5910994033828058e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.17259967643327e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 47.98573322217543,
+          "im": 2.640864584476427
+        },
+        "reflectionCoefficient": {
+          "re": -0.0198159567583706,
+          "im": 0.027485591568524582
+        },
+        "reflectionMagnitude": 0.03388406537181398,
+        "returnLossDb": 29.40008978109698,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -23.719642299223363
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -23.719642299223363
+            },
+            "end": {
+              "re": 47.98573322217543,
+              "im": 2.640864584476427
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 17,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.05,
+        "shuntFactor": 1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.5910994033828058e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 48.12870213365211,
+          "im": -0.3376928483486489
+        },
+        "reflectionCoefficient": {
+          "re": -0.019057763603165006,
+          "im": -0.0035069099187131914
+        },
+        "reflectionMagnitude": 0.01937773905108875,
+        "returnLossDb": 34.253937935713026,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -23.719642299223363
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -23.719642299223363
+            },
+            "end": {
+              "re": 48.12870213365211,
+              "im": -0.3376928483486489
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 18,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.05,
+        "shuntFactor": 1.05,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.5910994033828058e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.822347010794669e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 47.93984467290383,
+          "im": -3.0277691974986514
+        },
+        "reflectionCoefficient": {
+          "re": -0.020060022119065296,
+          "im": -0.03153472751449409
+        },
+        "reflectionMagnitude": 0.037374369918846524,
+        "returnLossDb": 28.54852240442704,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -23.719642299223363
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -23.719642299223363
+            },
+            "end": {
+              "re": 47.93984467290383,
+              "im": -3.0277691974986514
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 19,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.05,
+        "shuntFactor": 1.1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.5910994033828058e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 7.147220677975368e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 47.5114963286811,
+          "im": -5.425582492718995
+        },
+        "reflectionCoefficient": {
+          "re": -0.022355038952102127,
+          "im": -0.056884283489864435
+        },
+        "reflectionMagnitude": 0.06111930525378431,
+        "returnLossDb": 24.276431821030396,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -23.719642299223363
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -23.719642299223363
+            },
+            "end": {
+              "re": 47.5114963286811,
+              "im": -5.425582492718995
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 20,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.1,
+        "shuntFactor": 0.9,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.7144850892581774e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 5.847726009252573e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 45.73297211810676,
+          "im": 5.191262496067974
+        },
+        "reflectionCoefficient": {
+          "re": -0.041509615352918514,
+          "im": 0.05647740465850601
+        },
+        "reflectionMagnitude": 0.07009097947459347,
+        "returnLossDb": 23.086757419978454,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -22.944387170614952
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -22.944387170614952
+            },
+            "end": {
+              "re": 45.73297211810676,
+              "im": 5.191262496067974
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 21,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.1,
+        "shuntFactor": 0.95,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.7144850892581774e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.17259967643327e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 46.21945804383408,
+          "im": 2.179624623085969
+        },
+        "reflectionCoefficient": {
+          "re": -0.03875779541635872,
+          "im": 0.023530605080736896
+        },
+        "reflectionMagnitude": 0.04534154916852664,
+        "returnLossDb": 26.870072911429133,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -22.944387170614952
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -22.944387170614952
+            },
+            "end": {
+              "re": 46.21945804383408,
+              "im": 2.179624623085969
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 22,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.1,
+        "shuntFactor": 1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.7144850892581774e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 46.3149379512142,
+          "im": -0.5817487544458068
+        },
+        "reflectionCoefficient": {
+          "re": -0.03822266844890865,
+          "im": -0.006270935298878424
+        },
+        "reflectionMagnitude": 0.03873366769204687,
+        "returnLossDb": 28.238227554210184,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -22.944387170614952
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -22.944387170614952
+            },
+            "end": {
+              "re": 46.3149379512142,
+              "im": -0.5817487544458068
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 23,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.1,
+        "shuntFactor": 1.05,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.7144850892581774e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.822347010794669e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 46.11773580021432,
+          "im": -3.071075922315374
+        },
+        "reflectionCoefficient": {
+          "re": -0.03932968702208415,
+          "im": -0.033207819041800396
+        },
+        "reflectionMagnitude": 0.05147410540036665,
+        "returnLossDb": 25.768223850220153,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -22.944387170614952
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -22.944387170614952
+            },
+            "end": {
+              "re": 46.11773580021432,
+              "im": -3.071075922315374
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      },
+      {
+        "index": 24,
+        "model": "nominal-component-perturbation",
+        "seriesFactor": 1.1,
+        "shuntFactor": 1.1,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "sourceLoadPoint": {
+          "re": 20,
+          "im": -40
+        },
+        "fixedOriginalLoad": true,
+        "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+        "nominalComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.467713717507434e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 6.49747334361397e-8,
+            "unit": "H"
+          }
+        },
+        "perturbedComponents": {
+          "series": {
+            "placement": "series",
+            "type": "inductor",
+            "reactanceOhms": 15.505102572168223,
+            "value": 2.7144850892581774e-8,
+            "unit": "H"
+          },
+          "shunt": {
+            "placement": "shunt at the reference input (source side)",
+            "type": "inductor",
+            "susceptance": 0.02449489742783178,
+            "susceptanceChange": -0.02449489742783178,
+            "value": 7.147220677975368e-8,
+            "unit": "H"
+          }
+        },
+        "inputImpedanceOhms": {
+          "re": 45.7102240174588,
+          "im": -5.289198638531949
+        },
+        "reflectionCoefficient": {
+          "re": -0.04163933403339577,
+          "im": -0.05756372847278855
+        },
+        "reflectionMagnitude": 0.07104517558873115,
+        "returnLossDb": 22.96930816087519,
+        "viewFromLoad": [
+          {
+            "kind": "series",
+            "start": {
+              "re": 20,
+              "im": -40
+            },
+            "end": {
+              "re": 20,
+              "im": -22.944387170614952
+            }
+          },
+          {
+            "kind": "shunt",
+            "start": {
+              "re": 20,
+              "im": -22.944387170614952
+            },
+            "end": {
+              "re": 45.7102240174588,
+              "im": -5.289198638531949
+            }
+          }
+        ],
+        "requiresMeasurementValidation": true,
+        "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+      }
+    ],
+    "maximumReflectionMagnitude": 0.08769662100786652,
+    "modelLimits": "Deterministic ideal nominal component variations only; not manufacturing tolerance, calibrated RF measurement, Monte Carlo analysis or production guarantee.",
+    "requiresMeasurementValidation": true
+  },
+  "selected": {
+    "index": 12,
+    "model": "nominal-component-perturbation",
+    "seriesFactor": 1,
+    "shuntFactor": 1,
+    "frequencyHz": 100000000,
+    "referenceOhms": 50,
+    "sourceLoadPoint": {
+      "re": 20,
+      "im": -40
+    },
+    "fixedOriginalLoad": true,
+    "nominalTopology": "series-reactance plus reference-input shunt-inductor",
+    "nominalComponents": {
+      "series": {
+        "placement": "series",
+        "type": "inductor",
+        "reactanceOhms": 15.505102572168223,
+        "value": 2.467713717507434e-8,
+        "unit": "H"
+      },
+      "shunt": {
+        "placement": "shunt at the reference input (source side)",
+        "type": "inductor",
+        "susceptance": 0.02449489742783178,
+        "susceptanceChange": -0.02449489742783178,
+        "value": 6.49747334361397e-8,
+        "unit": "H"
+      }
+    },
+    "perturbedComponents": {
+      "series": {
+        "placement": "series",
+        "type": "inductor",
+        "reactanceOhms": 15.505102572168223,
+        "value": 2.467713717507434e-8,
+        "unit": "H"
+      },
+      "shunt": {
+        "placement": "shunt at the reference input (source side)",
+        "type": "inductor",
+        "susceptance": 0.02449489742783178,
+        "susceptanceChange": -0.02449489742783178,
+        "value": 6.49747334361397e-8,
+        "unit": "H"
+      }
+    },
+    "inputImpedanceOhms": {
+      "re": 49.999999999999986,
+      "im": -8.673617379884032e-15
+    },
+    "reflectionCoefficient": {
+      "re": -1.4210854715202006e-16,
+      "im": -8.673617379884035e-17
+    },
+    "reflectionMagnitude": 1.664872458145685e-16,
+    "returnLossDb": 315.5723806226747,
+    "viewFromLoad": [
+      {
+        "kind": "series",
+        "start": {
+          "re": 20,
+          "im": -40
+        },
+        "end": {
+          "re": 20,
+          "im": -24.494897427831777
+        }
+      },
+      {
+        "kind": "shunt",
+        "start": {
+          "re": 20,
+          "im": -24.494897427831777
+        },
+        "end": {
+          "re": 49.999999999999986,
+          "im": -8.673617379884032e-15
+        }
+      }
+    ],
+    "requiresMeasurementValidation": true,
+    "limitations": "Deterministic scaling of nominal ideal L/C values, not manufacturing tolerance or measured RF. Constant complex load; no ESR, parasitics, frequency-dependent antenna model, calibration, production guarantee or measured VNA data."
+  },
+  "selectedIndex": 12,
+  "branchIndex": 0,
+  "selectedBranch": "primary",
+  "selectedNetwork": {
+    "alreadyMatched": false,
+    "topology": "series-reactance plus reference-input shunt-inductor",
+    "frequencyHz": 100000000,
+    "referenceOhms": 50,
+    "series": {
+      "placement": "series",
+      "type": "inductor",
+      "reactanceOhms": 15.505102572168223,
+      "value": 2.467713717507434e-8,
+      "unit": "H"
+    },
+    "shunt": {
+      "placement": "shunt at the reference input (source side)",
+      "type": "inductor",
+      "susceptance": 0.02449489742783178,
+      "susceptanceChange": -0.02449489742783178,
+      "value": 6.49747334361397e-8,
+      "unit": "H"
+    },
+    "normalizedSeriesReactance": 0.31010205144336445,
+    "normalizedShuntSusceptance": -1.224744871391589,
+    "afterSeries": {
+      "re": 20,
+      "im": -24.494897427831777
+    },
+    "intermediateImpedance": {
+      "re": 20,
+      "im": -24.494897427831777
+    },
+    "finalImpedance": {
+      "re": 49.999999999999986,
+      "im": -8.673617379884032e-15
+    },
+    "initialGamma": {
+      "re": -0.07692307692307693,
+      "im": -0.6153846153846154
+    },
+    "matchedGamma": {
+      "re": -1.4210854715202006e-16,
+      "im": -8.673617379884035e-17
+    },
+    "viewFromLoad": [
+      {
+        "kind": "series",
+        "start": {
+          "re": 20,
+          "im": -40
+        },
+        "end": {
+          "re": 20,
+          "im": -24.494897427831777
+        },
+        "reactanceChange": 15.505102572168223
+      },
+      {
+        "kind": "shunt",
+        "start": {
+          "re": 20,
+          "im": -24.494897427831777
+        },
+        "end": {
+          "re": 49.999999999999986,
+          "im": -8.673617379884032e-15
+        },
+        "startAdmittance": {
+          "re": 0.020000000000000004,
+          "im": 0.024494897427831782
+        },
+        "endAdmittance": {
+          "re": 0.020000000000000004,
+          "im": 3.469446951953614e-18
+        },
+        "susceptanceChange": -0.02449489742783178
+      }
+    ]
+  },
+  "requiresMeasurementValidation": true,
+  "notMeasured": true,
+  "modelLimits": "Only deterministic ideal nominal component-value variations. Original complex load remains fixed. No ESR, parasitics, component tolerances, random sampling, production guarantee or measured RF evidence."
+}
