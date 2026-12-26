@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as rf from './rf.mjs';
 import * as equivalence from '../004-equivalence/equivalence.mjs';
+import * as cascadePage from '../005-cascade/cascade-page.mjs';
 
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const source=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1]
@@ -39,7 +40,7 @@ function loadPage(){
   createElement:tag=>new Element(tag),
   createElementNS:(_namespace,tag)=>new Element(tag),
  };
- new Function(...Object.keys(rf),...Object.keys(equivalence),'document',source)(...Object.values(rf),...Object.values(equivalence),document);
+ new Function(...Object.keys(rf),...Object.keys(equivalence),...Object.keys(cascadePage),'document',source)(...Object.values(rf),...Object.values(equivalence),...Object.values(cascadePage),document);
  return elements;
 }
 

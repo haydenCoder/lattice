@@ -288,7 +288,9 @@ export function solveMatchingNetworks(z,frequencyHz,referenceOhms=50) {
 // reactances and susceptances vary. This is a nominal model, not an S11 sweep.
 export function sampleNetworkFrequencyResponse(loadPoint,network,options={}) {
  load(loadPoint);
- if(!network||!Array.isArray(network.viewFromLoad)||network.viewFromLoad.length>2)throw new TypeError('A bounded synthesized L-network with its exact view from the load is required.');
+ // Up to two ordered steps per bounded L-section, so a synthesized two-section
+ // cascade (four steps, each carrying its own component) is sampled exactly.
+ if(!network||!Array.isArray(network.viewFromLoad)||network.viewFromLoad.length>4)throw new TypeError('A bounded synthesized L-network or two-section cascade with its exact view from the load, at most four ordered steps, is required.');
  const {startFrequencyHz,endFrequencyHz,sampleCount=41,designFrequencyHz:nominalFrequency=network.frequencyHz??null}=options;
  const z0=reference(options.referenceOhms??network.referenceOhms??50);
  const frequency=value=>{
@@ -323,13 +325,16 @@ export function sampleNetworkFrequencyResponse(loadPoint,network,options={}) {
   const impedance={...loadPoint},viewFromLoad=[];
   for(const step of network.viewFromLoad){
    const start={...impedance};
+   // A cascade step names its own component; single-section steps fall back
+   // to the network-level series/shunt component exactly as before.
+   const stepComponent=Object.prototype.hasOwnProperty.call(step,'component')?step.component:(step.kind==='series'?network.series:network.shunt);
    if(step.kind==='series'){
-    const added=Math.abs(step.reactanceChange)<1e-15&&!network.series?0:seriesReactance(componentValue(network.series),frequencyHz);
+    const added=Math.abs(step.reactanceChange)<1e-15&&!stepComponent?0:seriesReactance(componentValue(stepComponent),frequencyHz);
     if(!Number.isFinite(added))throw new RangeError('A component reactance is outside the finite analysis range.');
     impedance.im+=added;
    }else if(step.kind==='shunt'){
     const admittance=admittanceFromImpedance(impedance);
-    const added=Math.abs(step.susceptanceChange)<1e-15&&!network.shunt?0:shuntSusceptance(componentValue(network.shunt),frequencyHz);
+    const added=Math.abs(step.susceptanceChange)<1e-15&&!stepComponent?0:shuntSusceptance(componentValue(stepComponent),frequencyHz);
     if(!Number.isFinite(added))throw new RangeError('A component susceptance is outside the finite analysis range.');
     admittance.im+=added;
     const transformed=impedanceFromAdmittance(admittance);

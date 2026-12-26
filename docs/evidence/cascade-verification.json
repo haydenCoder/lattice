@@ -1,0 +1,194 @@
+{
+  "source": "Analytic synthetic loads at 100 MHz against a 50 ohm reference; no VNA capture or RF hardware read",
+  "model": "bounded ideal lossless two-section L cascade",
+  "intermediateResistanceModel": "geometric mean sqrt(Rlow * Rhigh)",
+  "cascadeQThreshold": 3,
+  "cases": [
+    {
+      "loadOhms": {
+        "re": 5,
+        "im": 0
+      },
+      "intermediateResistanceOhms": 15.811388300841896,
+      "singleSectionLoadedQ": 3,
+      "sectionLoadedQ": [
+        1.4704685172312868,
+        1.4704685172312868
+      ],
+      "steps": [
+        {
+          "section": 1,
+          "kind": "series",
+          "placement": "series between the load and the intermediate node",
+          "component": {
+            "type": "capacitor",
+            "value": 2.1646834492120205e-10,
+            "unit": "F"
+          }
+        },
+        {
+          "section": 1,
+          "kind": "shunt",
+          "placement": "shunt at the intermediate node (section 1 source side)",
+          "component": {
+            "type": "inductor",
+            "value": 1.711332528194851e-8,
+            "unit": "H"
+          }
+        },
+        {
+          "section": 2,
+          "kind": "series",
+          "placement": "series between the intermediate node and the reference input",
+          "component": {
+            "type": "capacitor",
+            "value": 6.845330112779405e-11,
+            "unit": "F"
+          }
+        },
+        {
+          "section": 2,
+          "kind": "shunt",
+          "placement": "shunt at the reference input (source side)",
+          "component": {
+            "type": "inductor",
+            "value": 5.4117086230300504e-8,
+            "unit": "H"
+          }
+        }
+      ],
+      "composedFinalImpedanceOhms": {
+        "re": 50,
+        "im": -8.673617379884035e-15
+      },
+      "deviationOhms": 8.673617379884035e-15,
+      "toleranceOhms": 0.000049999999999999996,
+      "designReflectionMagnitude": 0
+    },
+    {
+      "loadOhms": {
+        "re": 500,
+        "im": 0
+      },
+      "intermediateResistanceOhms": 158.11388300841898,
+      "singleSectionLoadedQ": 3,
+      "sectionLoadedQ": [
+        1.4704685172312868,
+        1.470468517231287
+      ],
+      "steps": [
+        {
+          "section": 1,
+          "kind": "shunt",
+          "placement": "shunt across the load (load side)",
+          "component": {
+            "type": "capacitor",
+            "value": 4.680646663567384e-12,
+            "unit": "F"
+          }
+        },
+        {
+          "section": 1,
+          "kind": "series",
+          "placement": "series between the shunted load and the intermediate node",
+          "component": {
+            "type": "inductor",
+            "value": 3.7003760948352e-7,
+            "unit": "H"
+          }
+        },
+        {
+          "section": 2,
+          "kind": "shunt",
+          "placement": "shunt across the intermediate node (load side of section 2)",
+          "component": {
+            "type": "capacitor",
+            "value": 1.4801504379340795e-11,
+            "unit": "F"
+          }
+        },
+        {
+          "section": 2,
+          "kind": "series",
+          "placement": "series between the reference input and the intermediate-node shunt",
+          "component": {
+            "type": "inductor",
+            "value": 1.1701616658918463e-7,
+            "unit": "H"
+          }
+        }
+      ],
+      "composedFinalImpedanceOhms": {
+        "re": 50.000000000000014,
+        "im": 0
+      },
+      "deviationOhms": 1.4210854715202004e-14,
+      "toleranceOhms": 0.000049999999999999996,
+      "designReflectionMagnitude": 1.5888218580782545e-16
+    },
+    {
+      "loadOhms": {
+        "re": 5,
+        "im": -40
+      },
+      "intermediateResistanceOhms": 15.811388300841896,
+      "singleSectionLoadedQ": 3,
+      "sectionLoadedQ": [
+        1.4704685172312868,
+        1.4704685172312868
+      ],
+      "steps": [
+        {
+          "section": 1,
+          "kind": "series",
+          "placement": "series between the load and the intermediate node",
+          "component": {
+            "type": "inductor",
+            "value": 5.196036057783969e-8,
+            "unit": "H"
+          }
+        },
+        {
+          "section": 1,
+          "kind": "shunt",
+          "placement": "shunt at the intermediate node (section 1 source side)",
+          "component": {
+            "type": "inductor",
+            "value": 1.711332528194852e-8,
+            "unit": "H"
+          }
+        },
+        {
+          "section": 2,
+          "kind": "series",
+          "placement": "series between the intermediate node and the reference input",
+          "component": {
+            "type": "capacitor",
+            "value": 6.845330112779405e-11,
+            "unit": "F"
+          }
+        },
+        {
+          "section": 2,
+          "kind": "shunt",
+          "placement": "shunt at the reference input (source side)",
+          "component": {
+            "type": "inductor",
+            "value": 5.4117086230300504e-8,
+            "unit": "H"
+          }
+        }
+      ],
+      "composedFinalImpedanceOhms": {
+        "re": 50.00000000000004,
+        "im": 0
+      },
+      "deviationOhms": 4.263256414560601e-14,
+      "toleranceOhms": 0.000049999999999999996,
+      "designReflectionMagnitude": 5.048860700421152e-16
+    }
+  ],
+  "idealLossless": true,
+  "notABuiltNetwork": true,
+  "requiresMeasurementValidation": true
+}

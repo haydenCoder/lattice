@@ -1,11 +1,12 @@
 {
   "name": "lattice",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "scripts": {
     "test": "node --test --test-concurrency=1 spikes/*/*.test.mjs",
     "probe": "node spikes/001-core/probe.mjs",
-    "probe:equivalence": "node spikes/004-equivalence/probe.mjs"
+    "probe:equivalence": "node spikes/004-equivalence/probe.mjs",
+    "probe:cascade": "node spikes/005-cascade/probe.mjs"
   }
 }

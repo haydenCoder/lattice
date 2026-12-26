@@ -4,7 +4,7 @@ A local static-browser research prototype for finite complex impedance, passive 
 
 ## Current status
 
-Research prototype 0.8.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
+Research prototype 0.9.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
 
 ## Supported ideal branches
 
@@ -78,18 +78,29 @@ The matching bench now shows the algebraic series/parallel equivalence of the ac
 
 This is ideal lumped-element algebra at one frequency — **not a measurement, not a calibrated instrument reading, not a VNA capture and not a claim that any antenna was matched**.
 
+## 0.9.0 bounded two-section L-network cascade
+
+For extreme transformation ratios the matching bench offers an explicit **two-section L cascade**. The stated bound: the cascade appears only when the required single-section loaded Q reaches **3** — for resistive loads exactly a 10:1 transformation ratio (5 ohm or 500 ohm against a 50 ohm reference). `solveCascadeMatchingNetwork` then synthesizes two back-to-back L-sections through the geometric-mean intermediate resistance `Rv = sqrt(Rlow * Rhigh)`: section 1 matches the load to Rv, section 2 matches the nominal Rv to Z0, both at the design frequency. Both sections carry the same loaded Q, `sqrt(sqrt(Z0/R) - 1)`, which is the bounded point of the geometric-mean choice.
+
+Design decisions, documented: the cascade is a **separate explicit selector**, not a new member of `solveMatchingNetworks` — the two single-section candidates keep their existing meaning and indexes, so batch precedent rows and the component-perturbation page are untouched, and the cascade is appended as a third selectable choice labeled `Two-section bounded cascade`. The trigger is the loaded Q of the required resistive transformation: `sqrt(Z0/R - 1)` in the below-reference direction, where the load reactance is absorbed into the series element and does not change that Q, and `sqrt(|Z|^2/(Z0*R) - 1)` in the above-reference direction, where a reactive load raises the shunt-node Q. A load at R = Z0 (series cancellation only) and an already-matched load are never offered the cascade; zero or negative resistance stays unsupported.
+
+`sampleNetworkFrequencyResponse` was extended rather than bypassed: it now accepts at most four ordered steps with per-step component resolution (a cascade step names its own component; single-section steps keep the exact previous network-level fallback), so a cascade gets the same nominal frequency response, response CSV and calculated S1P export as any single section. The result exposes per-section components with explicit placements (the section 1 shunt sits at the intermediate node in the low-R direction and across the load in the high-R direction), per-section loaded Q, the full ordered `viewFromLoad` list of four steps, and an overall matched-impedance check that composes the actual steps end to end and reports the deviation against a stated tolerance. A **Download cascade components CSV** export carries the per-section component values and the ordered step list, one row per step. The analysis JSON schema is now `lattice.prototype.9`. The Smith trajectory draws all four steps through the same step-sampling code as before, now extracted to `spikes/005-cascade/cascade-page.mjs` so stub-document page tests exercise the real drawing path; a wiring pass found the Smith-chart geometry constants were defined only inside the page script and they now come from that module. `npm run probe:cascade` regenerates `docs/evidence/cascade-verification.json` for the 5 ohm, 500 ohm and 5 - j40 ohm worked cascades; composed end-to-end deviations are near 1e-14 ohm.
+
+This remains ideal lossless nominal synthesis at one design frequency — **not a built network, not RF or antenna hardware behavior, not measured data, not VNA evidence and not a claim that any antenna was matched**. The bound is on the modeled transformation Q only: large load reactances still produce large series-element values, and no bandwidth, tolerance, parasitic or production claim is made or implied.
+
 ## Run and verify
 
 ```sh
 npm ci
 npm test
 npm run probe
+npm run probe:cascade
 python3 -m http.server 8000
 ```
 
 Open `http://localhost:8000/`, enter manual values, choose **Use worked synthetic example**, or select a local S1P file such as `samples/high-resistance-example.s1p`.
 
-`npm test` runs **44 tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, and pre-match VSWR labelling/display precision.
+`npm test` runs **86 tests**. They cover finite complex transformations, physical component placement, independent low/high node equations (including reactive high-R conductance), high-branch values, `R = Z0` cancellation (including small nonzero reactance), exact-match behavior, legacy topology rejection, bounded S1P parsing/errors, ideal shunt conductance preservation, alternative high-R reactance-sign reconstruction, pre-match VSWR labelling/display precision, the equivalence bench, batch rows and precedents, and the bounded two-section cascade: its stated Q threshold and eligibility reasons, exact analytic section values, equal per-section Q, the composed matched-impedance check, four-step frequency-response sampling, CSV serialization, selector/label/summary wiring, and full-page stub-document retention on invalid recalculation.
 
 `npm run probe` independently checks both worked targets, prints their actual values and ordered paths, and regenerates `samples/worked-example.s1p` and `samples/high-resistance-example.s1p`. Both files contain ASCII comments identifying the data as synthetic and not VNA captures.
 
@@ -102,6 +113,7 @@ Final local Chromium checks at `http://127.0.0.1:5182/` used native field input 
 - [The original 1,541-byte browser JSON download](docs/evidence/high-resistance-analysis.json): primary 50 − j50 Ω intermediate and 50 + j0 Ω final input.
 - [Alternative-branch desktop](docs/images/alternate-matching-desktop.png) and [390-pixel mobile view](docs/images/alternate-matching-mobile.png).
 - [The actual alternate JSON download](docs/evidence/high-resistance-alternatives.json): chosen reactance-sign alternative, series C/shunt L, 50 + j50 Ω intermediate, and 50 + j0 Ω final input. It retains both available candidates and `requiresMeasurementValidation: true`. A live DOM check confirmed that the relocated `r2` grid label no longer overlaps `Z load`.
+- [5 Ω two-section cascade desktop view](docs/images/cascade-desktop.png) and its [390-pixel viewport](docs/images/cascade-mobile.png): three selectable solutions, the selected cascade's four-step Smith trajectory, per-section components and the passed overall matched-impedance check.
 
 - [Nominal-frequency-response desktop](frequency-response-desktop.png) and [390-pixel mobile view](frequency-response-mobile.png), with the selected load and components named beside the graph.
 - [Actual 0.4.0 JSON export](frequency-response-analysis.json) and [41-row nominal-response CSV](nominal-frequency-response.csv) in the adjacent evidence directory. The response is ideal and uses a fixed complex load; it is not VNA evidence.

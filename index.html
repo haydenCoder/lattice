@@ -1,47 +1,42 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lattice — ideal matching bench</title><link rel="stylesheet" href="./style.css"></head><body>
-<header><div><span class="eyebrow">ONE-PORT / LOSSLESS IDEAL / PROTOTYPE 0.8</span><h1>Lattice</h1><p>Explore impedance, reflection, and selectable bounded ideal L-network solutions.</p></div><p class="tagline">S11 files stay on this machine.</p></header>
+<header><div><span class="eyebrow">ONE-PORT / LOSSLESS IDEAL / PROTOTYPE 0.9</span><h1>Lattice</h1><p>Explore impedance, reflection, and selectable bounded ideal L-network solutions.</p></div><p class="tagline">S11 files stay on this machine.</p></header>
 <main class="layout"><section class="chart-panel"><h2>Reflection plane</h2><svg id="smith" role="img" aria-label="Computed Smith chart with impedance grid and matching trajectory" viewBox="0 0 640 480"></svg><p class="note">The normalized impedance grid is computed, not copied from an instrument. Series and shunt curves use the same ideal transforms as the synthesis.</p><section id="response-panel" hidden><h2>Nominal frequency response</h2><p id="response-metrics" class="small"></p><svg id="response-plot" role="img" aria-label="Nominal return loss for the selected ideal network against frequency" viewBox="0 0 740 260"></svg><div class="response-export-actions"><button id="export-response-csv" disabled>Download nominal response CSV</button><button id="export-response-s1p" disabled>Download calculated network S1P</button></div><p id="s1p-export-provenance" class="note" role="status" hidden></p><section id="equivalence-panel" hidden><h2>Series / parallel equivalence</h2><p id="equivalence-summary" class="small"></p><div class="response-export-actions"><button id="export-equivalence-csv" disabled>Download equivalence CSV</button></div><p class="note">Algebraic Rs+jXs to Rp||jXp conversion with Q = |Xs|/Rs for the accepted load and at every accepted response point. Exact for ideal lumped elements at one frequency; not a measurement, not a calibrated instrument reading and not a claim that any antenna was matched.</p></section><p class="note">This varies only the ideal L and C reactances; the selected complex load stays fixed at every frequency. It is not a measured VNA sweep, a frequency-dependent antenna model, or a guarantee of obtainable bandwidth. Return loss above 80 dB is clipped on this display, with full numeric JSON/CSV data available separately. The S1P export contains calculated lossless selected-network input-plane S11 for the fixed original complex load and nominal network design; it is not physical VNA evidence, an achieved antenna match, or a measured S1P.</p><p class="note"><a href="./component-perturbation.html">Compare ±10% ideal nominal component perturbations →</a> <a href="./batch-what-if.html">Calculate many pasted load rows at once →</a></p></section></section>
 <section class="control-panel"><h2>Load and reference</h2><div class="fields">
 <label>Resistance R (Ω)<input id="resistance" aria-label="Load resistance in ohms" type="number" step="any" value="20"></label>
 <label>Reactance X (Ω)<input id="reactance" aria-label="Load reactance in ohms" type="number" step="any" value="-40"></label>
 <label>Frequency (MHz)<input id="frequency" aria-label="Frequency in megahertz" type="number" step="any" value="100"></label>
 <label>Reference Z0 (Ω)<input id="reference" aria-label="Reference impedance in ohms" type="number" step="any" value="50"></label>
-</div><div class="file-controls"><label>S1P file<input id="s1p" type="file" aria-label="One-port S parameter file" accept=".s1p,text/plain"></label><button id="example">Use worked synthetic example</button></div><div id="point-label" class="small">Manual load / worked what-if, not an instrument capture</div><select id="point" aria-label="S1P frequency point" hidden></select><label id="solution-setting" class="solution-setting" hidden>Matching solution<select id="solution" aria-label="Choose matching solution"></select></label><div class="response-controls"><h3>Nominal response range</h3><div class="response-inputs"><label>Start (MHz)<input id="response-start" aria-label="Nominal response start frequency in megahertz" type="number" step="any" value="80"></label><label>End (MHz)<input id="response-end" aria-label="Nominal response end frequency in megahertz" type="number" step="any" value="120"></label><label>Regular samples<input id="response-count" aria-label="Regular response sample count" type="number" value="41" min="3" max="201" step="1"></label></div><p class="small">3–201 regular points; the design frequency is inserted if it is off-grid. Range must include the design frequency and stay within 300 GHz.</p></div><button id="calculate">Calculate matching network</button><div id="error" class="error" role="alert" hidden></div><div id="results" hidden><h2 id="topology">Matching topology</h2><dl id="summary"></dl><p id="ideal-note" class="note"></p><button id="download">Download analysis JSON</button></div></section></main>
-<footer>Bounded to positive finite passive loads: supported cases below and above Z0 can produce a primary and reactance-sign alternative; R = Z0 with reactance uses series cancellation only, and an exact match needs no network. Load-side and reference-input shunts are identified explicitly. Solutions are shown one at a time. This is not universal matching. Parasitics, losses, tolerances, component biasing, calibration and instrument uncertainty are not modeled.</footer>
+</div><div class="file-controls"><label>S1P file<input id="s1p" type="file" aria-label="One-port S parameter file" accept=".s1p,text/plain"></label><button id="example">Use worked synthetic example</button></div><div id="point-label" class="small">Manual load / worked what-if, not an instrument capture</div><select id="point" aria-label="S1P frequency point" hidden></select><label id="solution-setting" class="solution-setting" hidden>Matching solution<select id="solution" aria-label="Choose matching solution"></select></label><div class="response-controls"><h3>Nominal response range</h3><div class="response-inputs"><label>Start (MHz)<input id="response-start" aria-label="Nominal response start frequency in megahertz" type="number" step="any" value="80"></label><label>End (MHz)<input id="response-end" aria-label="Nominal response end frequency in megahertz" type="number" step="any" value="120"></label><label>Regular samples<input id="response-count" aria-label="Regular response sample count" type="number" value="41" min="3" max="201" step="1"></label></div><p class="small">3–201 regular points; the design frequency is inserted if it is off-grid. Range must include the design frequency and stay within 300 GHz.</p></div><button id="calculate">Calculate matching network</button><div id="error" class="error" role="alert" hidden></div><div id="results" hidden><h2 id="topology">Matching topology</h2><dl id="summary"></dl><p id="ideal-note" class="note"></p><button id="download">Download analysis JSON</button><button id="export-cascade-csv" disabled>Download cascade components CSV</button></div></section></main>
+<footer>Bounded to positive finite passive loads: supported cases below and above Z0 can produce a primary and reactance-sign alternative; R = Z0 with reactance uses series cancellation only, and an exact match needs no network. When the required single-section loaded Q reaches 3 (a resistive transformation ratio of about 10:1 or beyond), an explicit two-section L cascade through the geometric-mean intermediate resistance is also selectable; it is nominal ideal synthesis, not a built network. Load-side and reference-input shunts are identified explicitly. Solutions are shown one at a time. This is not universal matching. Parasitics, losses, tolerances, component biasing, calibration and instrument uncertainty are not modeled.</footer>
 <script type="module">
 import {gammaFromImpedance,impedanceFromGamma,admittanceFromImpedance,impedanceFromAdmittance,vswr,returnLossDb,solveMatchingNetworks,sampleNetworkFrequencyResponse,serializeS1PResponse,parseS1P} from './spikes/001-core/rf.mjs';
 import {seriesParallelEquivalence,equivalenceRowsForResponse,serializeEquivalenceCsv} from './spikes/004-equivalence/equivalence.mjs';
-const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';const cx=320,cy=240,radius=205;
+import {SMITH_CX,SMITH_CY,SMITH_RADIUS,stepTracePoints,candidateListWithCascade,renderSolutionOptions,cascadeSummaryEntries,networkComponentContext,componentDescription,serializeCascadeCsv} from './spikes/005-cascade/cascade-page.mjs';
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
 let current=null,version=0,s1pRows=null;
 function el(name,attrs={},content){const e=document.createElementNS(NS,name);for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);if(content!==undefined)e.textContent=content;return e;}
-function screen(z){const actual={re:z.re*50,im:z.im*50},gamma=gammaFromImpedance(actual,50);return [cx+gamma.re*radius,cy-gamma.im*radius];}
+function screen(z){const actual={re:z.re*50,im:z.im*50},gamma=gammaFromImpedance(actual,50);return [SMITH_CX+gamma.re*SMITH_RADIUS,SMITH_CY-gamma.im*SMITH_RADIUS];}
 function drawPath(points,cls){return el('path',{d:points.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' '),class:cls});}
 function drawGrid(reference){
  const svg=$('smith');svg.replaceChildren();
- svg.append(el('circle',{cx,cy,r:radius,class:'outer'}),el('line',{x1:cx-radius,y1:cy,x2:cx+radius,y2:cy,class:'axis'}),el('line',{x1:cx,y1:cy-radius,x2:cx,y2:cy+radius,class:'axis'}));
- for(const r of [.1,.25,.5,1,2,5]){const points=[];for(let i=0;i<=180;i++){const x=-16+i*32/180;points.push(screen({re:r,im:x}));}svg.appendChild(drawPath(points,'grid'));const at=screen({re:r,im:0});svg.appendChild(el('text',{x:at[0]-8,y:cy-18,'text-anchor':'end',class:'grid-label'},`r${r}`));}
+ svg.append(el('circle',{SMITH_CX:SMITH_CX,SMITH_CY:SMITH_CY,r:SMITH_RADIUS,class:'outer'}),el('line',{x1:SMITH_CX-SMITH_RADIUS,y1:SMITH_CY,x2:SMITH_CX+SMITH_RADIUS,y2:SMITH_CY,class:'axis'}),el('line',{x1:SMITH_CX,y1:SMITH_CY-SMITH_RADIUS,x2:SMITH_CX,y2:SMITH_CY+SMITH_RADIUS,class:'axis'}));
+ for(const r of [.1,.25,.5,1,2,5]){const points=[];for(let i=0;i<=180;i++){const x=-16+i*32/180;points.push(screen({re:r,im:x}));}svg.appendChild(drawPath(points,'grid'));const at=screen({re:r,im:0});svg.appendChild(el('text',{x:at[0]-8,y:SMITH_CY-18,'text-anchor':'end',class:'grid-label'},`r${r}`));}
  for(const x of [-2,-1,-.5,.5,1,2]){const points=[];for(let i=0;i<=180;i++)points.push(screen({re:.001+i*80/180,im:x}));svg.appendChild(drawPath(points,'grid'));}
- svg.appendChild(el('text',{x:cx-radius+12,y:cy+radius-15,class:'grid-label'},'Γ = re + j im; outer circumference is |Γ| = 1'));
+ svg.appendChild(el('text',{x:SMITH_CX-SMITH_RADIUS+12,y:SMITH_CY+SMITH_RADIUS-15,class:'grid-label'},'Γ = re + j im; outer circumference is |Γ| = 1'));
 }
-function marker(g,cls,label,dx=10,dy=-10){return [el('circle',{cx:cx+g.re*radius,cy:cy-g.im*radius,r:5,class:cls}),el('text',{x:cx+g.re*radius+dx,y:cy-g.im*radius+dy,class:'marker-label'},label)];}
+function marker(g,cls,label,dx=10,dy=-10){return [el('circle',{SMITH_CX:SMITH_CX+g.re*SMITH_RADIUS,SMITH_CY:SMITH_CY-g.im*SMITH_RADIUS,r:5,class:cls}),el('text',{x:SMITH_CX+g.re*SMITH_RADIUS+dx,y:SMITH_CY-g.im*SMITH_RADIUS+dy,class:'marker-label'},label)];}
 function drawNetwork(load,z0,result){drawGrid(z0);const svg=$('smith');svg.append(...marker(result.initialGamma,'load-marker','Z load'));
  if(result.alreadyMatched)return;
  for(const [index,step] of result.viewFromLoad.entries()){
-  const points=[],startY=step.kind==='shunt'?admittanceFromImpedance(step.start):null;
-  for(let i=0;i<=64;i++){
-   const fraction=i/64;
-   const z=step.kind==='series'?{re:step.start.re,im:step.start.im+step.reactanceChange*fraction}:impedanceFromAdmittance({re:startY.re,im:startY.im+step.susceptanceChange*fraction});
-   const gamma=gammaFromImpedance(z,z0);
-   points.push([cx+gamma.re*radius,cy-gamma.im*radius]);
-  }
+  const points=stepTracePoints(step,z0);
   const path=drawPath(points,`matching-line${step.kind==='shunt'?' shunt-line':''}`);
   path.dataset.kind=step.kind;path.dataset.step=String(index);svg.appendChild(path);
   if(index<result.viewFromLoad.length-1)svg.append(...marker(gammaFromImpedance(step.end,z0),'series-marker',`after ${step.kind}`));
  }
  svg.append(...marker(result.matchedGamma,'matched-marker','Matched reference',10,22));
 }
-function componentText(c){if(!c)return 'No added component at this position';const scaled=c.type==='inductor'?`${(c.value*1e9).toFixed(4)} nH`:`${(c.value*1e12).toFixed(4)} pF`;return `${c.placement} ${c.type}: ${scaled}`;}
+
 function sampleSelectedNetwork(z,result,z0,hz){
  return sampleNetworkFrequencyResponse(z,result,{startFrequencyHz:Number($('response-start').value)*1e6,endFrequencyHz:Number($('response-end').value)*1e6,sampleCount:Number($('response-count').value),referenceOhms:z0,designFrequencyHz:hz});
 }
@@ -55,11 +50,11 @@ function drawFrequencyResponse(response){
  const d=response.points.map((p,i)=>`${i?'L':'M'}${sx(p.frequencyHz).toFixed(3)},${sy(p.returnLossDb).toFixed(3)}`).join(' ');
  svg.appendChild(el('path',{id:'response-curve',class:'response-trace',d}));
  const centre=response.points.find(p=>p.frequencyHz===response.designFrequencyHz),x=sx(response.designFrequencyHz),y=sy(centre.returnLossDb);
- svg.append(el('line',{x1:x,y1:30,x2:x,y2:225,class:'response-design-line'}),el('circle',{cx:x,cy:y,r:5,class:'response-design-point',id:'response-design-point'}));
+ svg.append(el('line',{x1:x,y1:30,x2:x,y2:225,class:'response-design-line'}),el('circle',{SMITH_CX:x,SMITH_CY:y,r:5,class:'response-design-point',id:'response-design-point'}));
  svg.dataset.designFrequencyHz=String(response.designFrequencyHz);svg.dataset.centreReflectionMagnitude=String(centre.reflectionMagnitude);
  const at=centre.returnLossDb===null?'Infinite ideal return loss (computed zero reflection)':`${centre.returnLossDb.toFixed(2)} dB ideal return loss at design frequency`;
  const count=`${response.points.length} computed points (${response.requestedRegularSampleCount} regular${response.points.length>response.requestedRegularSampleCount?' plus the inserted design frequency':'; design frequency included'}).`;
- const componentContext=[current.result.series,current.result.shunt].filter(Boolean).map(componentText).join('; ')||'No added matching components';
+ const componentContext=networkComponentContext(current.result);
  const loadContext=`${current.z.re.toPrecision(7)} ${current.z.im<0?'−':'+'} j${Math.abs(current.z.im).toPrecision(7)} Ω into ${response.referenceOhms} Ω; ${componentContext}`;
  $('response-metrics').textContent=`Load and network: ${loadContext}. ${(response.startFrequencyHz/1e6).toFixed(3)}–${(response.endFrequencyHz/1e6).toFixed(3)} MHz. ${count} ${at}. These are nominal numbers, not a measured sweep.`;
  $('response-panel').hidden=false;$('export-response-csv').disabled=false;$('export-response-s1p').disabled=false;
@@ -70,10 +65,7 @@ function solutionChoice(candidates){
 }
 function showSolutionChoices(candidates){
  const chosen=solutionChoice(candidates);
- $('solution').replaceChildren();
- for(const [index,candidate] of candidates.entries()){
-  const option=document.createElement('option');option.value=String(index);option.textContent=index===0?'Primary computed branch':'Reactance-sign alternate';$('solution').appendChild(option);
- }
+ renderSolutionOptions(document,$('solution'),candidates);
  $('solution').value=String(chosen);$('solution-setting').hidden=candidates.length<2;return Number(chosen);
 }
 function present(){
@@ -82,7 +74,8 @@ function present(){
  $('s1p-export-provenance').hidden=true;$('s1p-export-provenance').textContent='';
  $('summary').replaceChildren();
  $('topology').textContent=result.alreadyMatched?'Already matched':result.topology;
- for(const [k,v] of [['Load impedance',`${z.re.toPrecision(7)} ${z.im<0?'−':'+'} j${Math.abs(z.im).toPrecision(7)} Ω`],['Reflection coefficient',`${gamma.re.toFixed(6)} ${gamma.im<0?'−':'+'} j${Math.abs(gamma.im).toFixed(6)}`],['Return loss',`${returnLossDb(gamma).toFixed(4)} dB`],['Load VSWR before matching',vswr(gamma).toFixed(4)],['Series component',componentText(result.series)],['Shunt component',componentText(result.shunt)]])textRow(k,v);
+ const summaryRows=result.cascade?cascadeSummaryEntries(result):[['Load impedance',`${z.re.toPrecision(7)} ${z.im<0?'−':'+'} j${Math.abs(z.im).toPrecision(7)} Ω`],['Reflection coefficient',`${gamma.re.toFixed(6)} ${gamma.im<0?'−':'+'} j${Math.abs(gamma.im).toFixed(6)}`],['Return loss',`${returnLossDb(gamma).toFixed(4)} dB`],['Load VSWR before matching',vswr(gamma).toFixed(4)],['Series component',componentDescription(result.series)],['Shunt component',componentDescription(result.shunt)]];
+ for(const [k,v] of summaryRows)textRow(k,v);
  $('ideal-note').textContent=result.alreadyMatched?'The entered load already sits at the reference. No additional network is required.':'Computed ideal, lossless nominal values at a single frequency. These are not tested component choices or a claim that an antenna has been matched.';
  try{
   const equivalence=seriesParallelEquivalence(z);
@@ -93,14 +86,14 @@ function present(){
   $('equivalence-summary').textContent=`Accepted load: series ${z.re.toPrecision(7)} ${z.im<0?'−':'+'} j${Math.abs(z.im).toPrecision(7)} Ω. Equivalent parallel form: ${parallelText} at Q = ${equivalence.qualityFactor.toPrecision(7)}. ${equivalenceRows.length} accepted response points carry per-frequency equivalents in the CSV export.`;
   $('equivalence-panel').hidden=false;$('export-equivalence-csv').disabled=false;
  }catch(error){$('equivalence-panel').hidden=true;$('export-equivalence-csv').disabled=true;}
- drawFrequencyResponse(current.response);drawNetwork(z,z0,result);$('results').hidden=false;$('error').hidden=true;$('download').disabled=false;
+ drawFrequencyResponse(current.response);drawNetwork(z,z0,result);$('results').hidden=false;$('error').hidden=true;$('download').disabled=false;$('export-cascade-csv').disabled=!result.cascade;
 }
 function calculate(){
  const resistance=$('resistance'),reactance=$('reactance'),frequency=$('frequency'),reference=$('reference'),previous=current;
  try{
   if([resistance,reactance,frequency,reference].some(e=>!e.value.trim()))throw new Error('All four input fields are required.');
   const z={re:Number(resistance.value),im:Number(reactance.value)},z0=Number(reference.value),hz=Number(frequency.value)*1e6;
-  const candidates=solveMatchingNetworks(z,hz,z0),choice=solutionChoice(candidates);
+  const {candidates}=candidateListWithCascade(z,hz,z0),choice=solutionChoice(candidates);
   const response=sampleSelectedNetwork(z,candidates[choice],z0,hz);
   showSolutionChoices(candidates);
   current={result:candidates[choice],candidates,solutionIndex:choice,z,z0,hz,name:$('point-label').textContent,response};present();
@@ -136,6 +129,7 @@ $('export-response-s1p').addEventListener('click',()=>{
  }
 });
 $('export-equivalence-csv').addEventListener('click',()=>{if(!current?.equivalenceRows)return;const url=URL.createObjectURL(new Blob([serializeEquivalenceCsv(current.equivalenceRows)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='lattice-equivalence.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('export-cascade-csv').addEventListener('click',()=>{if(!current?.result?.cascade)return;try{const text=serializeCascadeCsv(current.result);const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='lattice-cascade-components.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('error').hidden=true;}catch(error){$('error').hidden=false;$('error').textContent=`Cascade CSV export was not created: ${error.message}`;}});
 $('export-response-csv').addEventListener('click',()=>{if(!current?.response)return;const lines=['frequency_mhz,input_resistance_ohm,input_reactance_ohm,gamma_real,gamma_imag,reflection_magnitude,return_loss_db_or_infinite_ideal,exact_computed_match'];for(const point of current.response.points)lines.push([point.frequencyHz/1e6,point.inputImpedanceOhms.re,point.inputImpedanceOhms.im,point.reflectionCoefficient.re,point.reflectionCoefficient.im,point.reflectionMagnitude,point.returnLossDb===null?'infinite ideal':point.returnLossDb,point.reflectionMagnitude===0].join(','));const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='lattice-nominal-response.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-$('download').addEventListener('click',()=>{if(!current)return;const report={schema:'lattice.prototype.8',response:current.response,source:current.name,model:'bounded ideal lossless L-network',requiresMeasurementValidation:true,chosenSolutionIndex:current.solutionIndex,availableSolutions:current.candidates,equivalenceRows:current.equivalenceRows,...current.result};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='lattice-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('download').addEventListener('click',()=>{if(!current)return;const report={schema:'lattice.prototype.9',response:current.response,source:current.name,model:current.result.cascade?'bounded ideal lossless two-section L cascade':'bounded ideal lossless L-network',requiresMeasurementValidation:true,chosenSolutionIndex:current.solutionIndex,availableSolutions:current.candidates,equivalenceRows:current.equivalenceRows,...current.result};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='lattice-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 </script></body></html>
