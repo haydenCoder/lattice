@@ -4,7 +4,7 @@ A local static-browser research prototype for finite complex impedance, passive 
 
 ## Current status
 
-Research prototype 0.7.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
+Research prototype 0.8.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
 
 ## Supported ideal branches
 
@@ -71,6 +71,12 @@ Every row reports its reflection coefficient, |Γ|, VSWR, return loss, selected 
 The full command now runs **59 tests** (44 prior + 15 batch), including independent recomputation of a precedent's applied impedance from row 1's own step data, the |Γ| = |Z−Z0|/|Z+Z0| complex-divide invariant against a 75 Ω precedent reference, single-branch and integer-reference validation, exact analytic constants for the 20 − j40 Ω load (|Γ| = 5/√65), the 100-row and 20 KiB bounds, and full page-controller retention behavior. Native CSV exports all rows cell-for-cell; native JSON is `lattice.batch-what-if.1` with `requiresMeasurementValidation: true` and `notMeasured: true`. The matching-bench analytical report schema is now `lattice.prototype.7`.
 
 This is deterministic per-row calculation on entered values — **not manufacturing tolerance, an instrument sweep, component-distribution study, measured RF/VNA evidence, or a claim that any antenna was matched**.
+
+## 0.8.0 series/parallel equivalence bench
+
+The matching bench now shows the algebraic series/parallel equivalence of the accepted load beside the frequency response: a series `Rs + jXs` maps to a parallel `Rp || jXp` with `Q = |Xs|/Rs`, `Rp = Rs(1+Q²)` and `Xp = Xs(1+1/Q²)`, sign-preserving and null for a purely resistive load. The inverse `parallelToSeries` uses `Q = Rp/|Xp|`. A CSV export carries the equivalence at every accepted response point (bounded to 201 rows), the analysis JSON gains the rows, and a probe regenerates `docs/evidence/equivalence-verification.json` from the analytic 20 − j40 Ω → 100 Ω ∥ −j50 Ω (Q = 2) worked example with a 1e-12 round-trip check.
+
+This is ideal lumped-element algebra at one frequency — **not a measurement, not a calibrated instrument reading, not a VNA capture and not a claim that any antenna was matched**.
 
 ## Run and verify
 

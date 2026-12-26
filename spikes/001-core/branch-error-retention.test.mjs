@@ -2,10 +2,11 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as rf from './rf.mjs';
+import * as equivalence from '../004-equivalence/equivalence.mjs';
 
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const source=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1]
- .replace(/^import[^\n]*\n/m,'');
+ .replace(/^import[^\n]*\n/gm,'');
 
 class Element {
  constructor(tagName){
@@ -38,7 +39,7 @@ function loadPage(){
   createElement:tag=>new Element(tag),
   createElementNS:(_namespace,tag)=>new Element(tag),
  };
- new Function(...Object.keys(rf),'document',source)(...Object.values(rf),document);
+ new Function(...Object.keys(rf),...Object.keys(equivalence),'document',source)(...Object.values(rf),...Object.values(equivalence),document);
  return elements;
 }
 

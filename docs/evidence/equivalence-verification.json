@@ -1,0 +1,35 @@
+{
+  "source": "Analytic worked loads; no VNA capture or RF hardware read",
+  "forward": {
+    "model": "series-parallel-equivalence",
+    "schema": "lattice.equivalence.1",
+    "seriesOhms": {
+      "re": 20,
+      "im": -40
+    },
+    "parallelOhms": {
+      "re": 100,
+      "im": -50
+    },
+    "qualityFactor": 2,
+    "reactanceSignPreserved": true,
+    "requiresMeasurementValidation": true,
+    "limitations": "Algebraic Rs+jXs to Rp||jXp equivalent with Q = |Xs|/Rs, exact for ideal lumped elements at one frequency. Not a measurement, not a calibrated instrument reading, not a VNA capture and not a claim that any antenna was matched."
+  },
+  "roundTrip": {
+    "model": "parallel-to-series-equivalence",
+    "schema": "lattice.equivalence.1",
+    "parallelOhms": {
+      "re": 100,
+      "im": -50
+    },
+    "seriesOhms": {
+      "re": 20,
+      "im": -40
+    },
+    "qualityFactor": 2,
+    "requiresMeasurementValidation": true,
+    "limitations": "Algebraic Rp||jXp to Rs+jXs equivalent with Q = Rp/|Xp|, exact for ideal lumped elements at one frequency. Not a measurement, not a calibrated instrument reading and not a claim that any antenna was matched."
+  },
+  "requiresMeasurementValidation": true
+}
