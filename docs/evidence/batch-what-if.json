@@ -1,0 +1,194 @@
+{
+  "schema": "lattice.batch-what-if.1",
+  "analysis": {
+    "model": "batch-what-if-analysis",
+    "schema": "lattice.batch-what-if.1",
+    "lineCount": 4,
+    "dataRowCount": 3,
+    "precedentCount": 1,
+    "rows": [
+      {
+        "kind": "data",
+        "lineNo": 1,
+        "sourceText": "20,-40,100,50",
+        "resistanceOhms": 20,
+        "reactanceOhms": -40,
+        "frequencyHz": 100000000,
+        "referenceOhms": 50,
+        "branchIndex": 0,
+        "branch": "primary",
+        "topology": "series-reactance plus reference-input shunt-inductor",
+        "series": {
+          "placement": "series",
+          "type": "inductor",
+          "reactanceOhms": 15.505102572168223,
+          "value": 2.467713717507434e-8,
+          "unit": "H"
+        },
+        "shunt": {
+          "placement": "shunt at the reference input (source side)",
+          "type": "inductor",
+          "susceptance": 0.02449489742783178,
+          "susceptanceChange": -0.02449489742783178,
+          "value": 6.49747334361397e-8,
+          "unit": "H"
+        },
+        "matchedImpedanceOhms": {
+          "re": 49.999999999999986,
+          "im": -8.673617379884032e-15
+        },
+        "reflectionCoefficient": {
+          "re": -0.07692307692307693,
+          "im": -0.6153846153846154
+        },
+        "reflectionMagnitude": 0.6201736729460423,
+        "vswrValue": 4.265564437074638,
+        "returnLossDb": 4.149733479708179,
+        "requiresMeasurementValidation": true,
+        "label": "entered load row 1"
+      },
+      {
+        "kind": "data",
+        "lineNo": 2,
+        "sourceText": "100,0,200,50",
+        "resistanceOhms": 100,
+        "reactanceOhms": 0,
+        "frequencyHz": 200000000,
+        "referenceOhms": 50,
+        "branchIndex": 0,
+        "branch": "primary",
+        "topology": "load-side shunt plus series-inductor",
+        "series": {
+          "placement": "series between the reference input and load-side shunt",
+          "type": "inductor",
+          "reactanceOhms": 50,
+          "value": 3.978873577297384e-8,
+          "unit": "H"
+        },
+        "shunt": {
+          "placement": "shunt across the load (load side)",
+          "type": "capacitor",
+          "susceptanceChange": 0.01,
+          "value": 7.957747154594768e-12,
+          "unit": "F"
+        },
+        "matchedImpedanceOhms": {
+          "re": 50,
+          "im": 0
+        },
+        "reflectionCoefficient": {
+          "re": 0.3333333333333333,
+          "im": 0
+        },
+        "reflectionMagnitude": 0.3333333333333333,
+        "vswrValue": 1.9999999999999998,
+        "returnLossDb": 9.54242509439325,
+        "requiresMeasurementValidation": true,
+        "label": "entered load row 2"
+      },
+      {
+        "kind": "precedent",
+        "lineNo": 4,
+        "sourceText": "R=1,0,2",
+        "resistanceOhms": 100,
+        "reactanceOhms": 0,
+        "frequencyHz": 200000000,
+        "referenceOhms": 50,
+        "branch": "primary",
+        "topology": "series-reactance plus reference-input shunt-inductor",
+        "series": {
+          "placement": "series",
+          "type": "inductor",
+          "reactanceOhms": 15.505102572168223,
+          "value": 2.467713717507434e-8,
+          "unit": "H"
+        },
+        "shunt": {
+          "placement": "shunt at the reference input (source side)",
+          "type": "inductor",
+          "susceptance": 0.02449489742783178,
+          "susceptanceChange": -0.02449489742783178,
+          "value": 6.49747334361397e-8,
+          "unit": "H"
+        },
+        "matchedImpedanceOhms": {
+          "re": 12.652083231448447,
+          "im": 33.697919213788786
+        },
+        "appliedImpedanceOhms": {
+          "re": 12.652083231448447,
+          "im": 33.697919213788786
+        },
+        "reflectionCoefficient": {
+          "re": -0.23797958971132724,
+          "im": 0.66585712797929
+        },
+        "reflectionMagnitude": 0.7071067811865477,
+        "vswrValue": 5.828427124746193,
+        "returnLossDb": 3.01029995663981,
+        "requiresMeasurementValidation": true,
+        "sourceRowNumber": 1,
+        "sourceRowText": "1",
+        "sourceBranchIndex": 0,
+        "sourceBranchText": "0",
+        "precedentRowNumber": 2,
+        "precedentRowText": "2",
+        "label": "precedent: synthesized network of stored row 1 (branch 0), evaluated at the accepted load state of stored row 2"
+      },
+      {
+        "kind": "data",
+        "lineNo": 5,
+        "sourceText": "50,-50,100,75",
+        "resistanceOhms": 50,
+        "reactanceOhms": -50,
+        "frequencyHz": 100000000,
+        "referenceOhms": 75,
+        "branchIndex": 0,
+        "branch": "primary",
+        "topology": "series-reactance plus reference-input shunt-inductor",
+        "series": {
+          "placement": "series",
+          "type": "inductor",
+          "reactanceOhms": 14.64466094067262,
+          "value": 2.3307701786128535e-8,
+          "unit": "H"
+        },
+        "shunt": {
+          "placement": "shunt at the reference input (source side)",
+          "type": "inductor",
+          "susceptance": 0.009428090415820635,
+          "susceptanceChange": -0.009428090415820635,
+          "value": 1.688093092794574e-7,
+          "unit": "H"
+        },
+        "matchedImpedanceOhms": {
+          "re": 74.99999999999999,
+          "im": 9.757819552369538e-15
+        },
+        "reflectionCoefficient": {
+          "re": -0.034482758620689655,
+          "im": -0.41379310344827586
+        },
+        "reflectionMagnitude": 0.4152273992686998,
+        "vswrValue": 2.420132881566024,
+        "returnLossDb": 7.634279935629374,
+        "requiresMeasurementValidation": true,
+        "label": "entered load row 5"
+      }
+    ],
+    "maximumReflectionMagnitude": 0.7071067811865477,
+    "modelLimits": "Deterministic per-row calculations on entered values and stored-row precedents. Not an instrument sweep, component-distribution study, measured RF evidence or a claim that any antenna was matched.",
+    "requiresMeasurementValidation": true
+  },
+  "rowSourceLines": [
+    "20,-40,100,50",
+    "100,0,200,50",
+    "R=1,0,2",
+    "50,-50,100,75"
+  ],
+  "requiresMeasurementValidation": true,
+  "notMeasured": true,
+  "page": "batch-what-if",
+  "exportedAtRun": "current-session",
+  "limits": "Bounded pasted rows and stored-row precedents only. Not an instrument sweep, component-distribution study, measured RF evidence or a claim that any antenna was matched."
+}
