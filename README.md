@@ -4,7 +4,7 @@ A local static-browser research prototype for finite complex impedance, passive 
 
 ## Current status
 
-Research prototype 0.6.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
+Research prototype 0.7.0. Core tests, a deterministic Node probe, and real Chromium checks have been run locally. The supplied S1P examples are analytic data with synthetic/no-VNA-capture comments, not measurements. No calibrated RF capture, physical antenna match, production readiness, or hardware validation is claimed.
 
 ## Supported ideal branches
 
@@ -60,7 +60,17 @@ The page exposes the primary and supported reactance-sign alternate branches, re
 
 The full command now runs **44 tests**. The review found two defects during development: the false infinite-loss invariant and an inline shading value overriding the selected-cell contrast. Selected states now clear their inline heat fill so the dark selected theme applies and deselected states retain their computed shading. Measured Chromium selected-cell contrast is **9.147:1**, with **390/390 px** document fit, **44 px-high** targets and a locally scrollable matrix. The screenshot/native exports are in `docs/images/component-perturbation-mobile.png` and `docs/evidence/component-perturbations.csv`, `component-perturbations.json`, and `exact-match-component-perturbations.csv`. `component-perturbation-verification.json` records the guarded browser proof; `component-perturbation-equations.json` records six literal equation comparisons.
 
-This remains ideal, lossless, nominal component-value what-if analysis for a fixed complex load. It is **not manufacturing tolerance, Monte Carlo simulation, lossy/parasitic simulation, an antenna frequency model, a production guarantee or measured RF/VNA evidence**. Return loss and reflection belong to the computed model input plane only. The matching-bench JSON uses the **0.6** analytical report schema `lattice.prototype.6`; the feature exports have their own explicit component-perturbation schemas.
+This remains ideal, lossless, nominal component-value what-if analysis for a fixed complex load. It is **not manufacturing tolerance, Monte Carlo simulation, lossy/parasitic simulation, an antenna frequency model, a production guarantee or measured RF/VNA evidence**. Return loss and reflection belong to the computed model input plane only. The matching-bench JSON uses the **0.6** analytical report schema `lattice.prototype.6` from that release line; the feature exports have their own explicit component-perturbation schemas.
+
+## 0.7.0 bounded batch what-if rows
+
+`batch-what-if.html` adds a batch table for many pasted loads. Each line is `R,X,f,Z0` with an optional exact branch field (`0` primary, `1` reactance-sign alternate); `#` lines are comments. A precedent line `R=<stored row>,<branch>,<precedent row>` applies the stored row's already-synthesized network steps, in their exact order, to the precedent row's accepted load state and reference impedance: series steps add reactance, shunt steps transform through admittance. Precedents never resynthesize and never invent a component.
+
+Every row reports its reflection coefficient, |Γ|, VSWR, return loss, selected branch, topology, components and matched impedance. One invalid line rejects the whole batch with its line number and retains the previously accepted table, selection and exports; exact-match rows report finite zero reflection, and infinite ideal return loss is named only where computed reflection is exactly zero. Limits: at most **100 rows** and **20 KiB** of text, all parsed and calculated locally in the page with nothing stored or sent.
+
+The full command now runs **59 tests** (44 prior + 15 batch), including independent recomputation of a precedent's applied impedance from row 1's own step data, the |Γ| = |Z−Z0|/|Z+Z0| complex-divide invariant against a 75 Ω precedent reference, single-branch and integer-reference validation, exact analytic constants for the 20 − j40 Ω load (|Γ| = 5/√65), the 100-row and 20 KiB bounds, and full page-controller retention behavior. Native CSV exports all rows cell-for-cell; native JSON is `lattice.batch-what-if.1` with `requiresMeasurementValidation: true` and `notMeasured: true`. The matching-bench analytical report schema is now `lattice.prototype.7`.
+
+This is deterministic per-row calculation on entered values — **not manufacturing tolerance, an instrument sweep, component-distribution study, measured RF/VNA evidence, or a claim that any antenna was matched**.
 
 ## Run and verify
 

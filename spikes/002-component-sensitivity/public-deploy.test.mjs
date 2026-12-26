@@ -6,7 +6,7 @@ test('the Pages allowlist publishes every linked component-perturbation asset an
  const workflow=readFileSync(new URL('../../.github/workflows/deploy.yml',import.meta.url),'utf8');
  const page=readFileSync(new URL('../../component-perturbation.html',import.meta.url),'utf8');
  const main=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
- assert.ok(workflow.includes('cp index.html style.css component-perturbation.html component-perturbation.css site/'),'feature HTML and CSS must be explicitly packaged');
+ assert.ok(workflow.includes('cp index.html style.css component-perturbation.html component-perturbation.css batch-what-if.html batch-what-if.css site/'),'feature HTML and CSS must be explicitly packaged');
  assert.ok(workflow.includes('cp -R samples spikes docs site/'),'the imported RF and perturbation modules plus evidence must remain packaged');
  assert.ok(main.includes('href="./component-perturbation.html"'));
  assert.ok(page.includes('href="./component-perturbation.css"'));
